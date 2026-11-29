@@ -43,7 +43,18 @@
     giftText: 'Открыть предложение →'
   };
 
+  var ZASTR = {
+    id: 'kp-zastroyshchik',
+    tag: 'Для застройщиков',
+    title: 'Пример КП: соцсети застройщика под ключ',
+    text: '34 страницы: аудит, стратегия, контент-план, рубрики, YouTube, жители и блогеры, стоимость и модель окупаемости. Оставьте почту, и PDF откроется сразу.',
+    btn: 'Получить PDF',
+    gift: '/files/kp-zastroyshchik-socseti-obrazec.pdf',
+    giftText: 'Открыть пример КП (PDF) →'
+  };
+
   var MAP = {
+    'sotsseti-dlya-zastroyshchika': ZASTR,
     'threads-dlya-psihologa': THREADS,
     'threads-telegram-voronka': THREADS,
     'telegram-kanal-dlya-psihologa': THREADS,
@@ -63,9 +74,15 @@
   var KEY_DONE = 'lp_done_' + C.id, KEY_SEEN = 'lp_seen';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  if (get(KEY_DONE)) return;
+  if (get(KEY_DONE)) {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-leadpop]');
+      if (b) { e.preventDefault(); window.open(C.gift, '_blank', 'noopener'); }
+    });
+    return;
+  }
   var seen = +get(KEY_SEEN) || 0;
-  if (Date.now() - seen < 3 * 24 * 3600 * 1000) return;
+  var cooldown = Date.now() - seen < 3 * 24 * 3600 * 1000;
 
   function track(name) {
     try { if (window.gtag) gtag('event', name, { gift: C.id }); } catch (e) {}
@@ -147,6 +164,12 @@
   gift.addEventListener('click', function () { track('leadpop_gift'); });
 
   // Первый показ через 30 секунд на странице, повторный через 3 минуты, если почту не оставили
-  setTimeout(show, 30000);
-  setTimeout(show, 180000);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-leadpop]');
+    if (b) { e.preventDefault(); show(); }
+  });
+  if (!cooldown) {
+    setTimeout(show, 30000);
+    setTimeout(show, 180000);
+  }
 })();
