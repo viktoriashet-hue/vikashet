@@ -102,3 +102,11 @@ document.addEventListener('click', function (e) {
   try { if (window.gtag) gtag('event', goal, { link_url: a.href }); } catch (er) {}
   try { if (window.ym) ym(114270520, 'reachGoal', goal); } catch (er) {}
 }, true);
+
+// Попап «подарок за email» на статьях блога
+(function () {
+  if (!/\/blog\/[^\/]+/.test(location.pathname)) return;
+  var s = document.createElement('script');
+  s.src = '/assets/leadpop.js?v=1'; s.defer = true;
+  document.head.appendChild(s);
+})();
