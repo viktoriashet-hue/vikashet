@@ -1,7 +1,7 @@
 /* Всплывающее окно «подарок за email» на статьях блога.
    Почта уходит в ту же Google-форму, что и на странице агентов.
-   Показ: после 45% прокрутки, через 35 секунд или при попытке уйти со страницы.
-   Не чаще раза в 3 дня, после отправки больше не показывается. */
+   Показ: через 30 секунд на странице и повторно через 3 минуты.
+   После двух показов пауза 3 дня, после отправки почты больше не показывается. */
 (function () {
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSebmJuYbejrq0Xh-JkarMgQ0T8QlohPtAJfuXLUx0DLLoZBjA/formResponse';
   var F_MAIL = 'entry.132187692', F_WHAT = 'entry.1240388898';
@@ -116,17 +116,17 @@
   var gift = wrap.querySelector('.lp-gift');
   gift.href = C.gift; gift.textContent = C.giftText;
 
-  var shown = false;
-  function show(reason) {
-    if (shown) return; shown = true;
-    document.head.appendChild(st);
+  var shows = 0, open = false;
+  function show() {
+    if (open || get(KEY_DONE)) return;
+    open = true; shows++;
+    if (!st.isConnected) document.head.appendChild(st);
     document.body.appendChild(wrap);
     requestAnimationFrame(function () { wrap.classList.add('on'); });
-    set(KEY_SEEN, String(Date.now()));
+    if (shows >= 2) set(KEY_SEEN, String(Date.now()));
     track('leadpop_show');
-    cleanup();
   }
-  function close() { wrap.classList.remove('on'); setTimeout(function () { wrap.remove(); }, 250); }
+  function close() { open = false; wrap.classList.remove('on'); setTimeout(function () { wrap.remove(); }, 250); }
   wrap.querySelector('.lp-x').onclick = close;
   wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && shown) close(); });
@@ -146,17 +146,7 @@
   });
   gift.addEventListener('click', function () { track('leadpop_gift'); });
 
-  var t = setTimeout(function () { show('time'); }, 35000);
-  function onScroll() {
-    var h = document.documentElement;
-    if ((h.scrollTop + h.clientHeight) / h.scrollHeight > 0.45) show('scroll');
-  }
-  function onLeave(e) { if (e.clientY <= 0) show('exit'); }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  document.addEventListener('mouseout', onLeave);
-  function cleanup() {
-    clearTimeout(t);
-    window.removeEventListener('scroll', onScroll);
-    document.removeEventListener('mouseout', onLeave);
-  }
+  // Первый показ через 30 секунд на странице, повторный через 3 минуты, если почту не оставили
+  setTimeout(show, 30000);
+  setTimeout(show, 180000);
 })();
