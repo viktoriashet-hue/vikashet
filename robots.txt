@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /tmp-vc/
 
 Sitemap: https://vikashet.com/sitemap.xml
