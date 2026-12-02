@@ -27,12 +27,21 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
   g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(g);
   gtag('js', new Date());
-  gtag('config', GA_ID);
+  // Свои заходы: открыть сайт один раз с ?me=1 на своём телефоне и компьютере (?me=0 — отменить).
+  // Такие визиты помечаются traffic_type=internal и отсекаются фильтром в GA4, Метрика для них не грузится.
+  var INTERNAL = false;
+  try {
+    var me = new URLSearchParams(location.search).get('me');
+    if (me === '1') localStorage.setItem('vs_internal', '1');
+    if (me === '0') localStorage.removeItem('vs_internal');
+    INTERNAL = localStorage.getItem('vs_internal') === '1';
+  } catch (e) {}
+  gtag('config', GA_ID, INTERNAL ? { traffic_type: 'internal' } : {});
 
   // --- Яндекс Метрика (только после согласия) ---
   var ymLoaded = false;
   function loadYM() {
-    if (ymLoaded || !YM_ID) return;
+    if (ymLoaded || !YM_ID || INTERNAL) return;
     ymLoaded = true;
     (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
@@ -55,7 +64,7 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    var goal = /t\.me\//.test(h) ? 'click_telegram' : /wa\.me|whatsapp/.test(h) ? 'click_whatsapp' : /^mailto:/.test(h) ? 'click_email' : null;
+    var goal = /t\.me\//.test(h) ? 'click_telegram' : /wa\.me|whatsapp/.test(h) ? 'click_whatsapp' : /^mailto:/.test(h) ? 'click_email' : /\.pdf(\?|$)/i.test(h) ? 'download_kp' : null;
     if (!goal) return;
     gtag('event', goal, { link_url: h });
     if (window.ym && YM_ID) window.ym(YM_ID, 'reachGoal', goal);
