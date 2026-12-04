@@ -52,10 +52,33 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
     window.ym(YM_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
   }
 
+
+  // --- Пиксель Meta (только на выбранных страницах и только после согласия) ---
+  var FB_ID = '1218306117191130';
+  var FB_PAGES = /\/blog\/trendovye-karuseli-instagram/;
+  var fbLoaded = false;
+  function loadFB() {
+    if (fbLoaded || INTERNAL || !FB_PAGES.test(location.pathname)) return;
+    fbLoaded = true;
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', FB_ID);
+    window.fbq('track', 'PageView');
+    window.fbq('track', 'ViewContent', { content_name: document.title, content_category: 'Трендовые карусели' });
+  }
+  window.vsFb = function (ev, params, custom) {
+    if (!fbLoaded || !window.fbq) return;
+    window.fbq(custom ? 'trackCustom' : 'track', ev, params || {});
+  };
+
   function grant() {
     setChoice('granted');
     gtag('consent', 'update', { analytics_storage: 'granted' });
     loadYM();
+    loadFB();
   }
   function deny() { setChoice('denied'); }
 
@@ -67,10 +90,18 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
     var goal = /t\.me\//.test(h) ? 'click_telegram' : /wa\.me|whatsapp/.test(h) ? 'click_whatsapp' : /^mailto:/.test(h) ? 'click_email' : /\.pdf(\?|$)/i.test(h) ? 'download_kp' : null;
     if (!goal) return;
     gtag('event', goal, { link_url: h });
+    if (/t\.me\/tribute/.test(h)) {
+      var m = (a.textContent || '').replace(/\s/g, '').match(/(\d+)₽/);
+      window.vsFb('InitiateCheckout', { value: m ? +m[1] : 0, currency: 'RUB', content_name: (a.textContent || '').trim() });
+    } else if (goal === 'click_telegram') {
+      window.vsFb('Lead', { content_name: 'Telegram-канал' });
+    } else {
+      window.vsFb('Contact');
+    }
     if (window.ym && YM_ID) window.ym(YM_ID, 'reachGoal', goal);
   });
 
-  if (choice === 'granted') { loadYM(); return; }
+  if (choice === 'granted') { loadYM(); loadFB(); return; }
   if (choice === 'denied') return;
 
   // --- Баннер ---
@@ -79,7 +110,7 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
     b.id = 'cookie-banner';
     b.setAttribute('role', 'dialog');
     b.innerHTML =
-      '<p>Я использую cookie и сервисы аналитики (Яндекс Метрика, Google Analytics), чтобы понимать, какие материалы полезны. ' +
+      '<p>Я использую cookie, сервисы аналитики (Яндекс Метрика, Google Analytics) и пиксель Meta, чтобы понимать, какие материалы полезны. ' +
       '<a href="' + BASE + 'privacy.html">Подробнее</a></p>' +
       '<div><button type="button" data-c="no">Только необходимые</button>' +
       '<button type="button" data-c="yes">Принять</button></div>';
@@ -120,4 +151,17 @@ document.addEventListener('click', function (e) {
   var s = document.createElement('script');
   s.src = '/assets/leadpop.js?v=3'; s.defer = true;
   document.head.appendChild(s);
+})();
+
+/* Пиксель Meta: переход к примерам агентов и подарок за email */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="karusel-agent"]');
+  if (a && window.vsFb) window.vsFb('ViewAgents', { link_url: a.href }, true);
+}, true);
+(function () {
+  var g = window.gtag; if (!g) return;
+  window.gtag = function (type, name) {
+    try { if (type === 'event' && name === 'leadpop_email' && window.vsFb) window.vsFb('CompleteRegistration', { content_name: 'Подарок за email' }); } catch (e) {}
+    return g.apply(this, arguments);
+  };
 })();
