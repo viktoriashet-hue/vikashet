@@ -148,6 +148,7 @@ document.addEventListener('click', function (e) {
 // Попап «подарок за email» на статьях блога
 (function () {
   if (!/\/blog\/[^\/]+/.test(location.pathname)) return;
+  if (/trendovye-karuseli-instagram/.test(location.pathname)) return; // на этой странице попап не показываем
   var s = document.createElement('script');
   s.src = '/assets/leadpop.js?v=3'; s.defer = true;
   document.head.appendChild(s);
