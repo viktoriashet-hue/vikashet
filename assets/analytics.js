@@ -6,7 +6,7 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
 (function () {
   var GA_ID = 'G-ZQ5NM312RY';
   var YM_ID = 114270520; // номер счётчика Яндекс Метрики
-  var KEY = 'vs_cookie_consent'; // 'granted' | 'denied'
+  var KEY = 'vs_cookie_consent_v2'; // v2: в согласие добавлена реклама Google — спрашиваем заново // 'granted' | 'denied'
   var BASE = '/';
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -18,7 +18,9 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
   window.gtag = gtag;
   var choice = getChoice();
   gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    ad_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_user_data: choice === 'granted' ? 'granted' : 'denied',
+    ad_personalization: choice === 'granted' ? 'granted' : 'denied',
     analytics_storage: choice === 'granted' ? 'granted' : 'denied',
     wait_for_update: 500
   });
@@ -76,7 +78,7 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
 
   function grant() {
     setChoice('granted');
-    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     loadYM();
     loadFB();
   }
@@ -110,7 +112,7 @@ if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { loc
     b.id = 'cookie-banner';
     b.setAttribute('role', 'dialog');
     b.innerHTML =
-      '<p>Я использую cookie, сервисы аналитики (Яндекс Метрика, Google Analytics) и пиксель Meta, чтобы понимать, какие материалы полезны. ' +
+      '<p>Я использую cookie, сервисы аналитики (Яндекс Метрика, Google Analytics), рекламные метки Google и пиксель Meta, чтобы понимать, какие материалы полезны, и показывать рекламу тем, кому они интересны. ' +
       '<a href="' + BASE + 'privacy.html">Подробнее</a></p>' +
       '<div><button type="button" data-c="no">Только необходимые</button>' +
       '<button type="button" data-c="yes">Принять</button></div>';
