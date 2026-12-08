@@ -1,5 +1,3 @@
-/* Пока в Cloudflare не включён Always Use HTTPS: переводим http на https */
-if (location.protocol === 'http:' && location.hostname === 'vikashet.com') { location.replace('https:' + location.href.slice(5)); }
 /* Счётчики и cookie-согласие для сайта vikashet.
    Google Analytics 4 работает в Consent Mode v2: до согласия — без cookie,
    после «Принять» — полностью. Яндекс Метрика загружается только после согласия. */
