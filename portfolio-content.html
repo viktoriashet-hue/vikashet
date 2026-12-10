@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио контент-маркетолога: статьи, карусели, Threads — Виктория Щет</title>
+<meta name="description" content="Тексты, которые я пишу сама: экспертные статьи для психологов, карусели, Threads и Telegram, письма. Как я ускоряю производство контента с Claude без потери качества.">
+<link rel="canonical" href="https://vikashet.com/portfolio-content.html">
+<meta property="og:title" content="Портфолио контент-маркетолога">
+<meta property="og:description" content="Статьи, карусели, Threads и Telegram: тексты, написанные мной, и как я ставлю контент на поток с ИИ.">
+<meta property="og:url" content="https://vikashet.com/portfolio-content.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0D14;--bg2:#13131F;--bg3:#1A1A2A;--border:rgba(255,255,255,.07);--border-md:rgba(255,255,255,.13);--text:#F0EDE8;--muted:#8A8499;--gold:#C8A96E;--gold-h:#DFC08A;--sage:#7B9E87}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold-h)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1rem}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(24px);background:rgba(13,13,20,.82);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:.82rem}
+nav .back{color:var(--muted)}
+.label{font:600 .68rem Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);line-height:.98;margin:1rem 0 1.4rem}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;margin:.6rem 0 1.5rem}
+h3{font-size:1.55rem;font-weight:400;line-height:1.15}
+.hero{padding:5rem 0 3.5rem;background:radial-gradient(ellipse at 40% 0,rgba(200,169,110,.09) 0%,transparent 62%)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:660px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:2.5rem}
+.kpi{background:var(--bg2);padding:1.3rem}
+.kpi b{display:block;font:300 2.3rem/1 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:.35rem}
+.kpi span{color:var(--muted);font-size:.82rem}
+section{padding:4rem 0;border-top:1px solid var(--border)}
+.stack{display:flex;flex-wrap:wrap;gap:.5rem}
+.stack span{border:1px solid var(--border-md);border-radius:2px;padding:.35rem .7rem;font-size:.8rem;color:var(--muted)}
+.grid{display:grid;gap:1.2rem}@media(min-width:780px){.grid{grid-template-columns:1fr 1fr}}
+.art{background:var(--bg2);border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.art img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--border)}
+.art .in{padding:1.4rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.meta{font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.art p{color:var(--muted);font-size:.93rem}.art p b{color:var(--text);font-weight:600}
+.art a.more{margin-top:auto;font:700 .72rem Manrope;letter-spacing:.14em;text-transform:uppercase}
+.steps{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden}@media(min-width:780px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps div{background:var(--bg2);padding:1.3rem}.steps b{display:block;color:var(--gold);font:300 1.9rem 'Cormorant Garamond',serif}.steps p{color:var(--muted);font-size:.88rem}
+.btn{display:inline-block;background:var(--gold);color:var(--bg);font:700 .75rem Manrope;letter-spacing:.14em;text-transform:uppercase;padding:.9rem 2rem;border-radius:2px;margin-top:1.5rem}.btn:hover{background:var(--gold-h);color:var(--bg)}
+footer{padding:2.5rem 0;color:var(--muted);font-size:.8rem;text-align:center;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="back" href="./">← Виктория Щет</a><a href="https://t.me/vikashet">Telegram</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="label">Контент-маркетинг · AI-контент</div>
+  <h1>Тексты, которые <em>пишу сама</em>, и контент, который приводит заявки</h1>
+  <p class="lead">Экспертные статьи, карусели, ветки Threads, посты для Telegram, письма и лендинги. Смысл, структуру и хук пишу сама, ИИ ускоряет черновики и варианты, финальную редактуру и проверку фактов делаю я.</p>
+  <div class="kpis">
+    <div class="kpi"><b>150 000+</b><span>подписчиков в каждом из двух Instagram-аккаунтов, выращенных с нуля на моём контенте</span></div>
+    <div class="kpi"><b>68</b><span>заявок из 5 постов у эксперта после пересборки контента под продажи</span></div>
+    <div class="kpi"><b>~200</b><span>целевых откликов из 4 постов у психолога</span></div>
+    <div class="kpi"><b>8–10</b><span>публикаций в день на контент-заводе с Claude</span></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="label">Статьи</div>
+  <h2>Экспертные тексты <em>для психологов и экспертов</em></h2>
+  <p class="lead" style="margin-bottom:2rem">Пишу для аудитории, которая не разбирается в маркетинге: простым языком, от боли читателя к понятному следующему шагу.</p>
+  <div class="grid">
+<article class="art"><img src="images/blog-carousel-anatomy.jpg" alt="Карусели в Instagram для психолога: как получать заявки" loading="lazy"><div class="in"><div class="meta">Статья · психологи · Instagram</div><h3>Карусели в Instagram для психолога: как получать заявки</h3><p>Почему алгоритм в 2026 году продвигает карусели лучше Reels, почему у большинства экспертов они не работают и как из карусели сделать путь к заявке, а не к выгоранию. В конце — готовый промт для карусели-игры.</p><p><b>Что показывает:</b> экспертный текст с позицией, разбор ошибок, практический инструмент для читателя.</p><a class="more" href="blog/instagram-karuseli-dlya-psihologov.html">Читать текст →</a></div></article>
+<article class="art"><img src="images/blog-krizis-01-cover.jpg" alt="Как психологу найти клиентов в кризис 2026–2027: 4 способа" loading="lazy"><div class="in"><div class="meta">Статья · психологи · продажи</div><h3>Как психологу найти клиентов в кризис 2026–2027: 4 способа</h3><p>Начинается с фраз, которые психологи говорят каждую неделю, и с цифр рынка. Дальше — четыре способа найти клиентов без рекламного бюджета: записная книжка, чаты, Threads, отзывы. И план на ближайший месяц.</p><p><b>Что показывает:</b> сторителлинг с первой строки, работа с болью аудитории, цифры, план действий.</p><a class="more" href="blog/kak-psihologu-nahodit-klientov-v-krizis.html">Читать текст →</a></div></article>
+<article class="art"><img src="images/blog-telegram-pinned-post.jpg" alt="Telegram-канал для психолога с нуля: оформление и закреп" loading="lazy"><div class="in"><div class="meta">Статья · психологи · Telegram</div><h3>Telegram-канал для психолога с нуля: оформление и закреп</h3><p>Пошаговая упаковка канала и структура закреплённого поста, который превращает подписчика в обращение.</p><p><b>Что показывает:</b> инструкция простым языком, продающая структура закрепа.</p><a class="more" href="blog/telegram-kanal-dlya-psihologa.html">Читать текст →</a></div></article>
+<article class="art"><img src="images/blog-threads-growth-cases.jpg" alt="Threads для психолога: подписчики в Telegram и монетизация" loading="lazy"><div class="in"><div class="meta">Статья · Threads · монетизация</div><h3>Threads для психолога: подписчики в Telegram и монетизация</h3><p>Как Threads приводит органическую аудиторию в Telegram-канал и к недорогим цифровым продуктам: условия, стратегии роста, форматы.</p><p><b>Что показывает:</b> объяснение новой площадки для неподготовленного читателя.</p><a class="more" href="blog/threads-dlya-psihologa.html">Читать текст →</a></div></article>
+<article class="art"><img src="images/blog-threads-pinned-case-sketch.jpg" alt="Воронка Threads → Telegram: подписчики и заявки для эксперта" loading="lazy"><div class="in"><div class="meta">Статья · воронка</div><h3>Воронка Threads → Telegram: подписчики и заявки для эксперта</h3><p>Схема от профиля и закреплённого поста до Telegram-канала, лид-магнита и записи.</p><p><b>Что показывает:</b> контент как часть воронки: каждый шаг ведёт к заявке.</p><a class="more" href="blog/threads-telegram-voronka.html">Читать текст →</a></div></article>
+<article class="art"><img src="images/tk/liniya_poster.jpg" alt="Трендовые карусели в Instagram 2026: 6 форматов для охватов" loading="lazy"><div class="in"><div class="meta">Статья · карусели · ИИ</div><h3>Трендовые карусели в Instagram 2026: 6 форматов для охватов</h3><p>Почему карусели дают охват и живут долго, на каких площадках работают и шесть трендовых форматов с примерами. К статье — шаблоны для Claude и ChatGPT.</p><p><b>Что показывает:</b> SEO-статья под поиск, примеры, связка с лид-магнитом.</p><a class="more" href="blog/trendovye-karuseli-instagram.html">Читать текст →</a></div></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label">Карусели и короткие форматы</div>
+  <h2>Карусели, Threads <em>и Telegram</em></h2>
+  <p class="lead">Карусели для психологии отношений и для маркетинга, ветки Threads с переходом в Telegram, посты и закрепы каналов. Примеры каруселей, статистику охватов и устройство агента, который их собирает, показываю здесь: <a href="karusel-agent/">агент каруселей →</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="label">Как я работаю с ИИ</div>
+  <h2>Контент на поток <em>без потери качества</em></h2>
+  <div class="steps">
+    <div><b>01</b><p>Собираю тексты автора или бренда и выписываю стиль: длину фраз, любимые слова, запреты, тон.</p></div>
+    <div><b>02</b><p>Делаю из этого скилл в Claude с правилами и примерами под каждую площадку и формат.</p></div>
+    <div><b>03</b><p>Пишу смысл и хук сама, черновики и варианты делает ИИ, сверяю с оригинальным стилем.</p></div>
+    <div><b>04</b><p>Выпускающий контроль: факты, цифры, тон, ограничения ниши. Довожу материал до публикации.</p></div>
+  </div>
+  <p class="lead" style="margin-top:1.5rem">Подробнее про контент-завод и агентов: <a href="services/kontent-zavod.html">контент-завод</a> · <a href="ai-automation-engineer.html">портфолио ИИ-агентов</a> · <a href="it-marketing.html">маркетинг для IT и EdTech</a></p>
+  <a class="btn" href="https://t.me/vikashet">Написать в Telegram</a>
+</div></section>
+
+<footer>Виктория Щет · контент-маркетинг и AI-контент · Алматы · <a href="https://t.me/vikashet">@vikashet</a></footer>
+</body>
+</html>
