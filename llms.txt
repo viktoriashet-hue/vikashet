@@ -42,6 +42,8 @@
 
 ## Статьи
 
+- [GEO-маркетинг: клиент из ChatGPT за первую неделю, кейсы IT, медицины, застройщиков](https://vikashet.com/blog/geo-marketing-pervaya-nedelya.html): Замер видимости в ChatGPT и Perplexity, заявка из ChatGPT, кейсы GEO с источниками (Gumlet, Rehab Family, Vertical Invest), план по шагам.
+- [GEO marketing: a client from ChatGPT in week one (English)](https://vikashet.com/en/blog/geo-marketing-first-week.html): AI visibility test results and GEO case studies for SaaS, healthcare and real estate.
 - [Блог о маркетинге для экспертов и психологов](https://vikashet.com/blog/): Статьи о growth-маркетинге, контент-стратегии и Telegram/Threads-продвижении для экспертов, психологов и коучей.
 - [Telegram-канал для психолога с нуля: оформление и закреп](https://vikashet.com/blog/telegram-kanal-dlya-psihologa.html): Пошаговый план для психолога: как оформить Telegram-канал, создать закреплённый пост, показать экспертность и превратить подписчиков в обращения.
 - [Карусели в Instagram для психолога: как получать заявки](https://vikashet.com/blog/instagram-karuseli-dlya-psihologov.html): Как психологу и эксперту использовать Instagram-карусели для доверия, сохранений и заявок: структура, типичные ошибки и роль в контент-воронке.
