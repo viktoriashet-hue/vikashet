@@ -102,6 +102,21 @@ table.ch tr.best td:first-child{border-left:2px solid var(--violet);padding-left
 .cta.ghost{background:transparent;border:1px solid var(--border)}
 .crumbs{color:var(--faint);font:600 .78rem Manrope;margin-bottom:18px}
 .crumbs a{color:var(--faint);text-decoration:none}
+.cased{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin:20px 0}
+.cased h3{font-size:1.15rem;margin-bottom:12px}
+.cased .tag{font:700 .66rem Manrope;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin-bottom:6px}
+.cased p{font-size:.95rem;margin-bottom:10px}
+.cased .metric-row{margin:14px 0}
+.cased .metric{background:var(--card2)}
+.chartbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin:20px 0}
+.chartbox h3{font-size:1.1rem;margin-bottom:6px}
+.chartbox svg{width:100%;height:auto;display:block;margin:12px 0}
+.chartbox svg text{font-family:Manrope,sans-serif}
+.chartbox .src{font-size:.78rem;color:var(--faint);margin:0}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.price .cur{font-size:.82rem;color:var(--muted);margin:2px 0 10px}
+.fitgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
+@media(max-width:600px){.fitgrid{grid-template-columns:1fr}.cased{padding:18px}}
 </style>
 <!-- seo:start -->
 <meta property="og:title" content="Маркетолог для психолога: продвижение, клиенты из соцсетей, цены">
@@ -111,7 +126,7 @@ table.ch tr.best td:first-child{border-left:2px solid var(--violet);padding-left
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://vikashet.com/images/vika-2026-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Маркетинг и продвижение психолога", "serviceType": "Маркетинг и продвижение психолога", "description": "Продвижение психолога и коуча: упаковка, карусели, Threads, Telegram и воронка до записи. Кто нужен психологу — таргетолог, SMM или маркетолог. Кейс: +250 заявок за неделю.", "url": "https://vikashet.com/services/marketing-dlya-psihologa.html", "areaServed": ["Россия", "Казахстан"], "provider": {"@type": "Person", "name": "Виктория Щет", "url": "https://vikashet.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Подходит ли психологу без большого блога?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Карусели и Threads дают охват новым аккаунтам, а кодовые слова собирают базу с первых недель."}}, {"@type": "Question", "name": "Нужно ли снимать рилс?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Основной формат — карусели и ветки в Threads, рилс можно собирать без вашего лица."}}, {"@type": "Question", "name": "Как не нарушить этику профессии в рекламе?", "acceptedAnswer": {"@type": "Answer", "text": "Не обещаем результат терапии, не используем истории клиентов без согласия и пишем о методе и запросах, а не о «гарантиях»."}}, {"@type": "Question", "name": "Работаете с коучами и другими экспертами?", "acceptedAnswer": {"@type": "Answer", "text": "Да: коучи, гипнологи, нумерологи, врачи, наставники — везде, где продаётся экспертиза человека."}}, {"@type": "Question", "name": "Сколько стоит продвижение психолога?", "acceptedAnswer": {"@type": "Answer", "text": "Считаю после разбора профиля: цена зависит от объёма контента, площадок и того, есть ли уже канал и продукт. Самый бюджетный вариант — готовый ИИ-агент для каруселей и самостоятельное ведение."}}, {"@type": "Question", "name": "Через сколько придут первые клиенты?", "acceptedAnswer": {"@type": "Answer", "text": "У эксперта-гипнолога первые заявки пришли на 4-й день работы системы. Скорость зависит от того, есть ли понятная услуга и путь до записи."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vikashet.com/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://vikashet.com/#services"}, {"@type": "ListItem", "position": 3, "name": "Маркетинг и продвижение психолога", "item": "https://vikashet.com/services/marketing-dlya-psihologa.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Маркетинг и продвижение психолога", "serviceType": "Маркетинг и продвижение психолога", "description": "Продвижение психолога и коуча: упаковка, карусели, Threads, Telegram и воронка до записи. Кто нужен психологу — таргетолог, SMM или маркетолог. Кейс: +250 заявок за неделю.", "url": "https://vikashet.com/services/marketing-dlya-psihologa.html", "areaServed": ["Алматы", "Казахстан", "Россия"], "provider": {"@id": "https://vikashet.com/#person"}, "offers": [{"@type": "Offer", "name": "ИИ-агент для каруселей", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1900, "priceCurrency": "RUB"}}, {"@type": "Offer", "name": "Разбор воронки, 60 минут", "price": 12000, "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Аудит стратегии, 1,5–2 часа", "price": 30000, "priceCurrency": "RUB"}, {"@type": "Offer", "name": "Контент-завод «Старт», в месяц", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 50000, "priceCurrency": "RUB"}}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Подходит ли психологу без большого блога?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Карусели и Threads дают охват новым аккаунтам, а кодовые слова собирают базу с первых недель."}}, {"@type": "Question", "name": "Нужно ли снимать рилс?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Основной формат — карусели и ветки в Threads, рилс можно собирать без вашего лица."}}, {"@type": "Question", "name": "Как не нарушить этику профессии в рекламе?", "acceptedAnswer": {"@type": "Answer", "text": "Не обещаем результат терапии, не используем истории клиентов без согласия и пишем о методе и запросах, а не о «гарантиях»."}}, {"@type": "Question", "name": "Работаете с коучами и другими экспертами?", "acceptedAnswer": {"@type": "Answer", "text": "Да: коучи, гипнологи, нумерологи, врачи, наставники — везде, где продаётся экспертиза человека."}}, {"@type": "Question", "name": "Сколько стоит продвижение психолога?", "acceptedAnswer": {"@type": "Answer", "text": "Считаю после разбора профиля: цена зависит от объёма контента, площадок и того, есть ли уже канал и продукт. Самый бюджетный вариант — готовый ИИ-агент для каруселей и самостоятельное ведение."}}, {"@type": "Question", "name": "Через сколько придут первые клиенты?", "acceptedAnswer": {"@type": "Answer", "text": "У эксперта-гипнолога первые заявки пришли на 4-й день работы системы. Скорость зависит от того, есть ли понятная услуга и путь до записи."}}, {"@type": "Question", "name": "Сколько стоят форматы работы в рублях, тенге и долларах?", "acceptedAnswer": {"@type": "Answer", "text": "ИИ-агент для каруселей — от 1 900 ₽ (≈10 700 ₸, ≈$23). Разбор воронки на 60 минут — 12 000 ₽ (≈67 600 ₸, ≈$145), аудит стратегии — 30 000 ₽ (≈169 000 ₸, ≈$362). Контент-завод — от 50 000 ₽ или от 300 000 ₸ в месяц. Систему под ключ считаю после разбора профиля."}}, {"@type": "Question", "name": "Есть ли у вас кейсы с психологами?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Гипнолог: +250 заявок с 7 постов за неделю и 85 заявок с 2 каруселей. Квантовый психолог: около 200 откликов с 4 постов на офлайн-событие. «Психология денег»: 1 016 лидов по 27–41 ₽. Аккаунты психологии отношений на 196 и 151 тыс. подписчиков выращены с нуля."}}, {"@type": "Question", "name": "Что нужно от психолога для старта?", "acceptedAnswer": {"@type": "Answer", "text": "Доступ к аккаунтам, понятная услуга и цена, ваши эфиры или тексты, из которых собираем смыслы для каруселей, и время отвечать тем, кто оставил заявку."}}, {"@type": "Question", "name": "Можно ли продвигаться вместе с другими психологами через марафон?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В марафоне «Психология денег» 24,7% участников подписались на экспертов, в PLG-марафоне «Предназначение» через бота пришли 1 477 человек и 93% остались на 7-й день."}}, {"@type": "Question", "name": "Какие гарантии?", "acceptedAnswer": {"@type": "Answer", "text": "Количество клиентов не гарантирую: оно зависит от услуги, цены и того, как вы ведёте консультации. Гарантирую отчёт: сколько заявок дал каждый пост и во что обошёлся клиент."}}, {"@type": "Question", "name": "Работаете с психологами из Казахстана?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Работаю из Алматы с психологами из Казахстана и России, удалённо."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vikashet.com/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://vikashet.com/#services"}, {"@type": "ListItem", "position": 3, "name": "Маркетинг и продвижение психолога", "item": "https://vikashet.com/services/marketing-dlya-psihologa.html"}]}]}</script>
 <script src="/assets/analytics.js"></script>
 <!-- seo:end -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://vikashet.com/#person", "name": "Виктория Щет", "url": "https://vikashet.com/", "jobTitle": "Маркетолог", "sameAs": ["https://www.linkedin.com/in/vika-shetna-429522441/", "https://t.me/vikashet", "https://www.youtube.com/@LazySocialMedia"]}]}</script>
@@ -132,6 +147,11 @@ table.ch tr.best td:first-child{border-left:2px solid var(--violet);padding-left
 <div class="metric"><b>3 028 → 10,1 тыс.</b><span>подписчиков в Telegram клиента за 6 недель</span></div>
 <div class="metric"><b>547 тыс.</b><span>просмотров в Threads за 4 недели</span></div>
 </div>
+<div class="metric-row">
+<div class="metric"><b>196 и 151 тыс.</b><span>подписчиков в аккаунтах психологии отношений, выращенных с нуля</span></div>
+<div class="metric"><b>1 016</b><span>лидов по 27–41 ₽ в марафоне «Психология денег»</span></div>
+<div class="metric"><b>~200</b><span>откликов с 4 постов у квантового психолога</span></div>
+</div>
 <h2><span class="num">01</span>Что делаем</h2>
 <div class="sys-grid">
 <div class="sys-card"><b>Упаковка</b><span>Позиционирование, профиль, закреплённые посты, понятная услуга и цена.</span></div>
@@ -146,8 +166,96 @@ table.ch tr.best td:first-child{border-left:2px solid var(--violet);padding-left
 <div class="cc"><b>Эксперт-гипнолог</b><ul><li>Заявки на 4-й день работы системы</li><li>+250 заявок с 7 каруселей за неделю</li></ul><div class="s"><a href="../cases/hypnosis-expert.html">разбор кейса →</a></div></div>
 <div class="cc"><b>Квантовый психолог</b><ul><li>Продукт «Квантовые разборы» с нуля</li><li>Контент-воронка, цены и продающий сайт</li></ul><div class="s"><a href="../cases/quantum-razbory.html">разбор кейса →</a></div></div>
 </div>
-<h2><span class="num">03</span>Форматы работы и стоимость</h2>
+<h3 style="font-size:1.2rem;margin:36px 0 6px">Кейсы подробно</h3>
+<p>Задача, что сделала и цифры по каждому проекту. Скриншоты кликабельны.</p>
+
+<div class="cased" id="kejs-gipnolog"><div class="tag">Психология и гипноз · карусели + бот</div><h3>Эксперт-гипнолог: первые заявки на 4-й день</h3>
+<p><strong>Задача.</strong> Контент выходил без системы, блог не рос, заявок не было, базы для повторных касаний тоже.</p>
+<p><strong>Что сделала.</strong> Лид-магнит с трипваером, посты-карусели с кодовым словом, Telegram-бот на BotHelp для выдачи материалов и сегментации, сквозную аналитику «пост → заявка → выручка». Тестовая неделя, публикации раз в 2 дня.</p>
+<div class="metric-row"><div class="metric"><b>59,9 → 171,9 тыс.</b><span>просмотров до и после тестовой недели</span></div><div class="metric"><b>+250</b><span>заявок с 7 постов за неделю</span></div><div class="metric"><b>85</b><span>заявок с 2 постов-каруселей</span></div></div>
+<p>Взаимодействия выросли с 880 до 5,9 тыс., новые подписчики — с 22 до 68. Воронка вышла на самоокупаемость на этапе трипваера.</p>
+<div class="proof-pair"><div><div class="proof-shot" onclick="openLightbox(this)"><img src="../images/case-hypnosis-3.jpg" alt="Результаты тестовой недели психолога: просмотры 59,9 тыс. до и 171,9 тыс. после, взаимодействия 880 и 5,9 тыс., новые подписчики 22 и 68" width="1280" height="720" loading="lazy"></div><div class="proof-cap">До и после тестовой недели: просмотры, взаимодействия, подписчики</div></div>
+<div><div class="proof-shot" onclick="openLightbox(this)"><img src="../images/case-hypnosis-2.jpg" alt="+250 заявок с 7 постов за неделю: комментарии с кодовым словом «Опора»" width="1280" height="720" loading="lazy"></div><div class="proof-cap">+250 заявок с 7 постов за неделю, кодовое слово «Опора»</div></div></div>
+<div class="proof-shot" onclick="openLightbox(this)"><img src="../images/case-hypnosis-1.jpg" alt="85 заявок с 2 постов-каруселей: комментарии с кодовым словом «Решение»" width="1280" height="720" loading="lazy"></div><div class="proof-cap">85 заявок с 2 постов-каруселей</div>
+<div class="s"><a href="../cases/hypnosis-expert.html">Полный кейс гипнолога →</a></div></div>
+
+<div class="cased" id="kejs-kvantovye-razbory"><div class="tag">Психология · офлайн-событие · продукт с нуля</div><h3>«Квантовые разборы»: ~200 откликов с 4 постов</h3>
+<p><strong>Задача.</strong> У квантового психолога с 10-летней практикой продажи офлайн-встреч шли хаотично через сторис, заинтересованные нигде не фиксировались.</p>
+<p><strong>Что сделала.</strong> Придумала формат и название платного демодня, собрала команду из трёх экспертов: психолог, остеопат, нумеролог. Смыслы прошлых эфиров переупаковала в карусели, под постами — кодовое слово, заинтересованные попадали в Telegram-бот и получали уведомления о событии. Сайт с таймером и тарифами «Соло», «Парный», «Трио».</p>
+<div class="metric-row"><div class="metric"><b>~200</b><span>откликов с первых 4 постов</span></div><div class="metric"><b>74–98</b><span>комментариев с кодовым словом под постом</span></div><div class="metric"><b>3 эксперта</b><span>в одном формате</span></div></div>
+<div class="proof-shot" onclick="openLightbox(this)"><img src="../images/case-kuzmich-infographic.jpg" alt="Инфографика кейса: 4 поста, около 200 откликов, 74 и 98 комментариев с кодовыми словами" width="1280" height="720" loading="lazy"></div><div class="proof-cap">Инфографика кейса: что сработало и главные цифры</div>
+<div class="s"><a href="../cases/quantum-razbory.html">Полный кейс →</a></div></div>
+
+<div class="cased" id="kejs-psihologiya-deneg"><div class="tag">Психология денег · марафон экспертов · Telegram + таргет</div><h3>«Психология денег»: 1 016 лидов по 27–41 ₽</h3>
+<p><strong>Задача.</strong> Собрать базу для марафона экспертов и не потерять людей на прогреве.</p>
+<p><strong>Что сделала.</strong> Закупка у админов Telegram-каналов и таргет, онбординг в боте, расписание эфиров с экспертами, ежедневный отчёт заказчику.</p>
+<div class="metric-row"><div class="metric"><b>1 016</b><span>лидов в канал марафона</span></div><div class="metric"><b>27–41 ₽</b><span>за лид</span></div><div class="metric"><b>24,7%</b><span>подписались на экспертов</span></div></div>
+<div class="proof-shot" onclick="openLightbox(this)"><img src="../images/case-protrend.jpg" alt="Отчёт «Психология денег»: приход на канал +1527, база ботов 989, на канал экспертов 251, онлайн на эфирах 24–16, стоимость подписчика 27–41 рубль" width="1080" height="1080" loading="lazy" style="max-height:520px;object-fit:contain;background:#000"></div><div class="proof-cap">Отчёт марафона: приход, база ботов, онлайн на эфирах, цена подписчика</div>
+<div class="s"><a href="../cases/marketing-metrics.html">Кейсы в метриках →</a></div></div>
+
+<div class="cased" id="kejs-otnosheniya"><div class="tag">Психология отношений · Instagram и Threads · органика</div><h3>Аккаунты психологии отношений с нуля: 196 тыс. и 151 тыс.</h3>
+<p><strong>Что сделала.</strong> Вырастила с нуля @healthy_otnosheniya до 196 тыс. и @balance_8life до 151 тыс. подписчиков на каруселях с кодовым словом. Профиль «Психология личности» в Threads — 14,9 тыс. подписчиков, в шапке ведёт в Telegram.</p>
+<div class="metric-row"><div class="metric"><b>137–363 тыс.</b><span>просмотров у лучших каруселей</span></div><div class="metric"><b>до 2 336</b><span>подписчиков с одного поста</span></div><div class="metric"><b>137</b><span>кодовых слов под каруселью на 100 тыс. охвата</span></div></div>
+<p>Карусель с кодовым словом собрала 6 000 лайков и 450 комментариев, каждый пост работает 3+ недели.</p>
+<div class="proof-pair"><div><div class="proof-shot" onclick="openLightbox(this)"><img src="../images/tk/carousels-views.jpg" alt="Сетка каруселей о психологии отношений с просмотрами от 17,1 до 363 тыс." width="878" height="1150" loading="lazy"></div><div class="proof-cap">Карусели о психологии отношений: 137 тыс., 363 тыс., 106 тыс. просмотров</div></div>
+<div><div class="proof-shot" onclick="openLightbox(this)"><img src="../images/threads-profile.jpg" alt="Профиль Threads «Психология личности» balance_8life: 14,9 тыс. подписчиков, в шапке «Система заявок из Тредс»" width="1280" height="966" loading="lazy"></div><div class="proof-cap">Профиль в Threads: 14,9 тыс. подписчиков</div>
+<div class="proof-shot" onclick="openLightbox(this)"><img src="../images/tk/ikonka_stat1.jpg" alt="Статистика карусели: 26 446 просмотров, 140 пересылок, 88 сохранений, 45 комментариев" width="1271" height="1280" loading="lazy"></div><div class="proof-cap">Статистика одной карусели: 26 446 просмотров, 140 пересылок</div></div></div>
+</div>
+
+<div class="case-grid">
+<div class="cc"><b>«Предназначение», PLG-марафон</b><ul><li>1 477 активаций бота</li><li>93% остались на 7-й день</li><li>+1 323 подписчика в канал</li></ul><div class="s">Участники приводят следующих через бота, трафик делится между экспертами</div></div>
+<div class="cc"><b>Лидген для психологов</b><ul><li>15 000 ₽ → 250 целевых подписчиков</li><li>Первые результаты на 2-й неделе</li></ul><div class="s">Предсказуемый поток подписчиков</div></div>
+<div class="cc"><b>«Секрет отношений», 2024</b><ul><li>912 подписчиков с нуля</li><li>До 35 ₽ за подписчика</li></ul><div class="s">Платный трафик на марафон</div></div>
+<div class="cc"><b>«Зажигай мечты»</b><ul><li>682 подписчика, до 20 ₽</li><li>992 входа в бот, до 80 ₽</li></ul><div class="s">Марафон в психологии</div></div>
+</div>
+<p>Марафоны и совместные эфиры с другими психологами описаны на странице <a href="pr-i-iventy-dlya-lichnogo-brenda.html">PR и ивенты для личного бренда</a>.</p>
+
+<h2 id="dashbordy"><span class="num">02·</span>Дашборды по кейсам</h2>
+<div class="chartbox">
+<h3>Гипнолог: тестовая неделя до и после</h3>
+<div class="lg"><span><i style="background:#6B6B78"></i>До</span><span><i style="background:#A855F7"></i>После</span></div>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="h1t h1d"><title id="h1t">Тестовая неделя гипнолога: до и после</title><desc id="h1d">Просмотры 59,9 тыс. и 171,9 тыс.; взаимодействия 880 и 5,9 тыс.; новые подписчики 22 и 68.</desc>
+<g font-size="19" fill="#FFFFFF" text-anchor="middle">
+<text x="105" y="22" fill="#CCCCCC">Просмотры</text><text x="320" y="22" fill="#CCCCCC">Взаимодействия</text><text x="535" y="22" fill="#CCCCCC">Новые подписчики</text>
+<line x1="30" y1="210" x2="180" y2="210" stroke="rgba(255,255,255,.15)"/><line x1="245" y1="210" x2="395" y2="210" stroke="rgba(255,255,255,.15)"/><line x1="460" y1="210" x2="610" y2="210" stroke="rgba(255,255,255,.15)"/>
+<g><title>Просмотры до: 59,9 тыс.</title><rect x="45" y="154" width="52" height="56" rx="4" fill="#6B6B78"/></g><text x="71" y="146">59,9 тыс.</text>
+<g><title>Просмотры после: 171,9 тыс.</title><rect x="113" y="50" width="52" height="160" rx="4" fill="#A855F7"/></g><text x="139" y="42">171,9 тыс.</text>
+<g><title>Взаимодействия до: 880</title><rect x="260" y="186" width="52" height="24" rx="4" fill="#6B6B78"/></g><text x="286" y="178">880</text>
+<g><title>Взаимодействия после: 5,9 тыс.</title><rect x="328" y="50" width="52" height="160" rx="4" fill="#A855F7"/></g><text x="354" y="42">5,9 тыс.</text>
+<g><title>Новые подписчики до: 22</title><rect x="475" y="158" width="52" height="52" rx="4" fill="#6B6B78"/></g><text x="501" y="150">22</text>
+<g><title>Новые подписчики после: 68</title><rect x="543" y="50" width="52" height="160" rx="4" fill="#A855F7"/></g><text x="569" y="42">68</text>
+<g fill="#888888" font-size="15"><text x="71" y="232">до</text><text x="139" y="232">после</text><text x="286" y="232">до</text><text x="354" y="232">после</text><text x="501" y="232">до</text><text x="569" y="232">после</text></g>
+</g></svg>
+<p class="src">У каждой метрики своя шкала. Источник: статистика Instagram из <a href="../cases/hypnosis-expert.html">кейса гипнолога</a>, тестовая неделя с публикациями раз в 2 дня.</p>
+</div>
+<div class="chartbox">
+<h3>Просмотры каруселей о психологии отношений, тыс.</h3>
+<svg viewBox="0 0 640 280" role="img" aria-labelledby="h2t h2d"><title id="h2t">Просмотры девяти каруселей о психологии отношений</title><desc id="h2d">137, 363, 68,6, 106, 56,5, 42,5, 17,1, 29,9 и 24,1 тыс. просмотров.</desc>
+<line x1="20" y1="240" x2="630" y2="240" stroke="rgba(255,255,255,.15)"/>
+<g font-size="18" fill="#FFFFFF" text-anchor="middle">
+<g><title>Карусель 1: 137 тыс.</title><rect x="30" y="165" width="48" height="75" rx="4" fill="#A855F7"/></g><text x="54" y="157">137</text>
+<g><title>Карусель 2: 363 тыс.</title><rect x="97" y="40" width="48" height="200" rx="4" fill="#A855F7"/></g><text x="121" y="32">363</text>
+<g><title>Карусель 3: 68,6 тыс.</title><rect x="164" y="202" width="48" height="38" rx="4" fill="#A855F7"/></g><text x="188" y="194">68,6</text>
+<g><title>Карусель 4: 106 тыс.</title><rect x="231" y="182" width="48" height="58" rx="4" fill="#A855F7"/></g><text x="255" y="174">106</text>
+<g><title>Карусель 5: 56,5 тыс.</title><rect x="298" y="209" width="48" height="31" rx="4" fill="#A855F7"/></g><text x="322" y="201">56,5</text>
+<g><title>Карусель 6: 42,5 тыс.</title><rect x="365" y="217" width="48" height="23" rx="4" fill="#A855F7"/></g><text x="389" y="209">42,5</text>
+<g><title>Карусель 7: 17,1 тыс.</title><rect x="432" y="231" width="48" height="9" rx="4" fill="#A855F7"/></g><text x="456" y="223">17,1</text>
+<g><title>Карусель 8: 29,9 тыс.</title><rect x="499" y="224" width="48" height="16" rx="4" fill="#A855F7"/></g><text x="523" y="216">29,9</text>
+<g><title>Карусель 9: 24,1 тыс.</title><rect x="566" y="227" width="48" height="13" rx="4" fill="#A855F7"/></g><text x="590" y="219">24,1</text>
+<g fill="#888888" font-size="15"><text x="54" y="262">1</text><text x="121" y="262">2</text><text x="188" y="262">3</text><text x="255" y="262">4</text><text x="322" y="262">5</text><text x="389" y="262">6</text><text x="456" y="262">7</text><text x="523" y="262">8</text><text x="590" y="262">9</text></g>
+</g></svg>
+<p class="src">Сумма по девяти постам — около 845 тыс. просмотров. Источник: экран профиля Instagram с просмотрами каруселей, скриншот выше.</p>
+</div>
+
+<h2 id="stoimost"><span class="num">03</span>Форматы работы и стоимость</h2>
 <p>Можно взять систему под ключ (<a href="kontent-zavod.html">контент-завод</a> + воронка) или готового <a href="../karusel-agent/">ИИ-агента для каруселей</a> и вести контент самостоятельно. Стоимость считаю после разбора вашего профиля: она зависит от объёма контента и того, есть ли уже канал и продукт.</p>
+<div class="prices">
+<div class="price"><b class="n">ИИ-агент для каруселей</b><div class="p">от 1 900 ₽</div><div class="cur">≈10 700 ₸ · ≈$23 · ≈€21</div><div class="u2">разово, ведёте сами</div><ul><li>Карусели вашим голосом каждый день</li><li>Самый бюджетный вариант</li></ul></div>
+<div class="price rec"><b class="n">Разбор и аудит</b><div class="p">12 000 ₽</div><div class="cur">≈67 600 ₸ · ≈$145 · ≈€133</div><div class="u2">разбор воронки, 60 минут</div><ul><li>Аудит стратегии, 1,5–2 часа — 30 000 ₽ · ≈169 000 ₸ · ≈$362 · ≈€333</li><li>Понятно, почему сейчас не пишут и что делать</li></ul></div>
+<div class="price"><b class="n">Контент-завод</b><div class="p">от 50 000 ₽</div><div class="cur">от 300 000 ₸ · ≈ от $605 · ≈ от €555</div><div class="u2">в месяц, тариф «Старт»</div><ul><li>«Масштаб» с TikTok, YouTube Shorts и Threads — от 80 000 ₽ · от 450 000 ₸ · ≈ от $965 · ≈ от €890</li><li>Система под ключ с воронкой и ботом — после разбора профиля</li></ul></div>
+</div>
+<p style="font-size:.8rem;color:var(--faint)">Пересчёт по курсам ЦБ РФ и Нацбанка РК на 11 декабря 2026 года, округлено. Цены контент-завода в тенге — из прайса. Рекламный бюджет, если он нужен, оплачивается отдельно.</p>
+<div class="cta-row" style="justify-content:flex-start;margin:8px 0 8px"><a class="cta" href="https://t.me/vikashet" target="_blank" rel="noopener noreferrer">Заказать расчёт в Telegram →</a></div>
 <h2><span class="num">04</span>Таргетолог, SMM-специалист или маркетолог: кто нужен психологу</h2>
 <div class="tbl-wrap"><table class="ch">
 <tr><th></th><th>Таргетолог</th><th>SMM-специалист</th><th>Маркетолог</th></tr>
@@ -174,14 +282,22 @@ table.ch tr.best td:first-child{border-left:2px solid var(--violet);padding-left
 <div class="sys-card"><b>Уточните, что будет после подписки</b><span>Если пути до записи нет, подписчики останутся просто подписчиками.</span></div>
 <div class="sys-card"><b>Попросите показать отчёт</b><span>В нём должны быть заявки и записи, а не только охваты.</span></div>
 </div>
+<h2 id="komu-podhodit"><span class="num">07</span>Кому подходит</h2>
+<div class="fitgrid">
+<div class="sys-card"><b>Психологам в частной практике</b><span>Есть консультация, нужны клиенты из соцсетей, а блог пока не приводит записи.</span></div>
+<div class="sys-card"><b>Коучам, гипнологам, нумерологам</b><span>Всем, кто продаёт свою экспертизу. Кейс гипнолога — первые заявки на 4-й день.</span></div>
+<div class="sys-card"><b>Психологам с продуктом</b><span>Курс, марафон, офлайн-встреча, на которые нужно собрать людей к дате, как в «Квантовых разборах».</span></div>
+<div class="sys-card"><b>Тем, кто начинает с нуля</b><span>Аккаунты психологии отношений на 196 и 151 тыс. выросли с нуля на каруселях.</span></div>
+</div>
+<p>Не подойдёт, если нужны «гарантированные клиенты» без понятной услуги и цены: без них подписчики останутся просто подписчиками.</p>
 <h2><span class="num">FAQ</span>Частые вопросы</h2>
-<div class="faq"><details><summary>Подходит ли психологу без большого блога?</summary><p>Да. Карусели и Threads дают охват новым аккаунтам, а кодовые слова собирают базу с первых недель.</p></details><details><summary>Нужно ли снимать рилс?</summary><p>Нет. Основной формат — карусели и ветки в Threads, рилс можно собирать без вашего лица.</p></details><details><summary>Как не нарушить этику профессии в рекламе?</summary><p>Не обещаем результат терапии, не используем истории клиентов без согласия и пишем о методе и запросах, а не о «гарантиях».</p></details><details><summary>Работаете с коучами и другими экспертами?</summary><p>Да: коучи, гипнологи, нумерологи, врачи, наставники — везде, где продаётся экспертиза человека.</p></details><details><summary>Сколько стоит продвижение психолога?</summary><p>Считаю после разбора профиля: цена зависит от объёма контента, площадок и того, есть ли уже канал и продукт. Самый бюджетный вариант — готовый ИИ-агент для каруселей и самостоятельное ведение.</p></details><details><summary>Через сколько придут первые клиенты?</summary><p>У эксперта-гипнолога первые заявки пришли на 4-й день работы системы. Скорость зависит от того, есть ли понятная услуга и путь до записи.</p></details></div>
+<div class="faq"><details><summary>Подходит ли психологу без большого блога?</summary><p>Да. Карусели и Threads дают охват новым аккаунтам, а кодовые слова собирают базу с первых недель.</p></details><details><summary>Нужно ли снимать рилс?</summary><p>Нет. Основной формат — карусели и ветки в Threads, рилс можно собирать без вашего лица.</p></details><details><summary>Как не нарушить этику профессии в рекламе?</summary><p>Не обещаем результат терапии, не используем истории клиентов без согласия и пишем о методе и запросах, а не о «гарантиях».</p></details><details><summary>Работаете с коучами и другими экспертами?</summary><p>Да: коучи, гипнологи, нумерологи, врачи, наставники — везде, где продаётся экспертиза человека.</p></details><details><summary>Сколько стоит продвижение психолога?</summary><p>Считаю после разбора профиля: цена зависит от объёма контента, площадок и того, есть ли уже канал и продукт. Самый бюджетный вариант — готовый ИИ-агент для каруселей и самостоятельное ведение.</p></details><details><summary>Через сколько придут первые клиенты?</summary><p>У эксперта-гипнолога первые заявки пришли на 4-й день работы системы. Скорость зависит от того, есть ли понятная услуга и путь до записи.</p></details><details><summary>Сколько стоят форматы работы в рублях, тенге и долларах?</summary><p>ИИ-агент для каруселей — от 1 900 ₽ (≈10 700 ₸, ≈$23). Разбор воронки на 60 минут — 12 000 ₽ (≈67 600 ₸, ≈$145), аудит стратегии — 30 000 ₽ (≈169 000 ₸, ≈$362). Контент-завод — от 50 000 ₽ или от 300 000 ₸ в месяц. Систему под ключ считаю после разбора профиля.</p></details><details><summary>Есть ли у вас кейсы с психологами?</summary><p>Да. Гипнолог: +250 заявок с 7 постов за неделю и 85 заявок с 2 каруселей. Квантовый психолог: около 200 откликов с 4 постов на офлайн-событие. «Психология денег»: 1 016 лидов по 27–41 ₽. Аккаунты психологии отношений на 196 и 151 тыс. подписчиков выращены с нуля.</p></details><details><summary>Что нужно от психолога для старта?</summary><p>Доступ к аккаунтам, понятная услуга и цена, ваши эфиры или тексты, из которых собираем смыслы для каруселей, и время отвечать тем, кто оставил заявку.</p></details><details><summary>Можно ли продвигаться вместе с другими психологами через марафон?</summary><p>Да. В марафоне «Психология денег» 24,7% участников подписались на экспертов, в PLG-марафоне «Предназначение» через бота пришли 1 477 человек и 93% остались на 7-й день.</p></details><details><summary>Какие гарантии?</summary><p>Количество клиентов не гарантирую: оно зависит от услуги, цены и того, как вы ведёте консультации. Гарантирую отчёт: сколько заявок дал каждый пост и во что обошёлся клиент.</p></details><details><summary>Работаете с психологами из Казахстана?</summary><p>Да. Работаю из Алматы с психологами из Казахстана и России, удалённо.</p></details></div>
 <h2><span class="num">→</span>Почитать по теме</h2>
-<div class="related"><a href="../blog/kak-psihologu-nahodit-klientov-v-krizis.html">Как психологу найти клиентов в кризис</a><a href="../blog/instagram-karuseli-dlya-psihologov.html">Карусели для психолога</a><a href="../blog/threads-dlya-psihologa.html">Threads для психолога</a><a href="../blog/telegram-kanal-dlya-psihologa.html">Telegram-канал с нуля</a><a href="../blog/threads-telegram-voronka.html">Воронка Threads → Telegram</a></div>
+<div class="related"><a href="../blog/kak-psihologu-nahodit-klientov-v-krizis.html">Как психологу найти клиентов в кризис</a><a href="../blog/instagram-karuseli-dlya-psihologov.html">Карусели для психолога</a><a href="../blog/threads-dlya-psihologa.html">Threads для психолога</a><a href="../blog/telegram-kanal-dlya-psihologa.html">Telegram-канал с нуля</a><a href="../blog/threads-telegram-voronka.html">Воронка Threads → Telegram</a><a href="pr-i-iventy-dlya-lichnogo-brenda.html">PR и марафоны для эксперта</a><a href="kontent-zavod.html">Контент-завод</a><a href="prodvizhenie-marafonov-i-vebinarov.html">Продвижение марафонов</a></div>
 <div class="final">
 <h2>Разберу ваш профиль и покажу, откуда могут прийти клиенты</h2>
 <div class="cta-row">
-<a class="cta" href="https://t.me/vikashet" target="_blank" rel="noopener noreferrer">Написать в Telegram →</a>
+<a class="cta" href="https://t.me/vikashet" target="_blank" rel="noopener noreferrer">Заказать расчёт в Telegram →</a>
 <a class="cta ghost" href="https://wa.me/77072254011?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D1%83" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
 </div>
 </div>
