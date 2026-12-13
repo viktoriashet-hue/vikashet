@@ -1,6 +1,82 @@
 /* Счётчики и cookie-согласие для сайта vikashet.
    Google Analytics 4 работает в Consent Mode v2: до согласия — без cookie,
    после «Принять» — полностью. Яндекс Метрика загружается только после согласия. */
+
+/* Готовое первое сообщение в WhatsApp и Telegram: с какой страницы пишет человек
+   и, если он пришёл из нейросети, из какой. Источник запоминается на всю сессию. */
+(function () {
+  var AI = [['chatgpt', 'ChatGPT'], ['openai', 'ChatGPT'], ['perplexity', 'Perplexity'], ['gemini', 'Gemini'],
+    ['copilot', 'Copilot'], ['deepseek', 'DeepSeek'], ['claude.ai', 'Claude'], ['grok', 'Grok'],
+    ['alice.yandex', 'Алиса'], ['qwen', 'Qwen'], ['kimi', 'Kimi']];
+  function detect(s) {
+    s = (s || '').toLowerCase();
+    for (var i = 0; i < AI.length; i++) if (s.indexOf(AI[i][0]) >= 0) return AI[i][1];
+    return '';
+  }
+  var ai = '';
+  try {
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    ai = detect(new URLSearchParams(location.search).get('utm_source')) || detect(ref);
+    if (ai) sessionStorage.setItem('vs_ai', ai); else ai = sessionStorage.getItem('vs_ai') || '';
+  } catch (e) {}
+  window.vsAi = function () { return ai; };
+
+  var NAMES = {
+    '/': 'Главная',
+    '/influence-marketing.html': 'Закупка рекламы у блогеров',
+    '/event-marketing.html': 'Маркетинг мероприятий',
+    '/it-marketing.html': 'Маркетинг для IT',
+    '/marketing-polsha.html': 'Маркетолог в Польше',
+    '/portfolio-content.html': 'Портфолио контента',
+    '/cases/marketing-metrics.html': 'Кейсы',
+    '/services/ai-obrabotka-zayavok.html': 'ИИ-обработка заявок',
+    '/services/avtovoronka-telegram.html': 'Автоворонка в Telegram',
+    '/services/blogery-dlya-kliniki.html': 'Блогеры для клиники',
+    '/services/growth-marketing-edtech-saas.html': 'Маркетинг для EdTech и SaaS',
+    '/services/gtm-marketing.html': 'GTM-маркетинг',
+    '/services/ii-agenty-dlya-biznesa.html': 'ИИ-агенты для бизнеса',
+    '/services/influence-marketing-it.html': 'Блогеры для IT и приложений',
+    '/services/kontent-zavod.html': 'Контент-завод',
+    '/services/marketing-dlya-psihologa.html': 'Маркетолог для психолога',
+    '/services/pr-i-iventy-dlya-lichnogo-brenda.html': 'Пиар личного бренда',
+    '/services/prodvizhenie-instagram.html': 'Продвижение в Instagram',
+    '/services/prodvizhenie-marafonov-i-vebinarov.html': 'Продвижение марафонов и вебинаров',
+    '/services/prodvizhenie-threads.html': 'Продвижение в Threads',
+    '/services/prodvizhenie-tiktok.html': 'Продвижение в TikTok',
+    '/services/smm-almaty.html': 'SMM в Алматы',
+    '/services/smm-dlya-zastroyshchika.html': 'SMM для застройщика',
+    '/services/target-instagram-tiktok.html': 'Таргет в Instagram и TikTok',
+    '/services/ugc-dlya-zastroyshchika.html': 'UGC для застройщика',
+    '/services/zakupka-reklamy-telegram.html': 'Закупка рекламы в Telegram'
+  };
+  function label() {
+    var path = location.pathname.replace(/index\.html$/, '');
+    if (NAMES[path]) return NAMES[path];
+    var h = document.querySelector('h1');
+    var t = ((h && h.textContent) || document.title || '').replace(/\s+/g, ' ').trim().split(/[:—|]/)[0].trim();
+    return t.length > 60 ? t.slice(0, 57) + '…' : t;
+  }
+  window.vsPageLabel = label;
+  function message() {
+    return 'Здравствуйте! Пишу со страницы «' + label() + '».' + (ai ? ' Ссылку на сайт дал ' + ai + '.' : '');
+  }
+  var WA = /^https:\/\/wa\.me\/(\d+)/, TG = /^https:\/\/t\.me\/vikashet\/?(\?|$)/;
+  function prefill(a) {
+    var h = a.getAttribute('href') || '', m = h.match(WA), text = encodeURIComponent(message());
+    if (m) a.setAttribute('href', 'https://wa.me/' + m[1] + '?text=' + text);
+    else if (TG.test(h)) a.setAttribute('href', 'https://t.me/vikashet?text=' + text);
+  }
+  function run() {
+    var lang = (document.documentElement.getAttribute('lang') || 'ru').toLowerCase();
+    if (lang.indexOf('ru') !== 0) return; // польские и английские страницы не трогаем
+    var links = document.querySelectorAll('a[href^="https://wa.me/"], a[href^="https://t.me/vikashet"]');
+    for (var i = 0; i < links.length; i++) prefill(links[i]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
+
 (function () {
   var GA_ID = 'G-ZQ5NM312RY';
   var YM_ID = 114270520; // номер счётчика Яндекс Метрики
@@ -89,7 +165,12 @@
     var h = a.getAttribute('href') || '';
     var goal = /t\.me\//.test(h) ? 'click_telegram' : /wa\.me|whatsapp/.test(h) ? 'click_whatsapp' : /^mailto:/.test(h) ? 'click_email' : /\.pdf(\?|$)/i.test(h) ? 'download_kp' : null;
     if (!goal) return;
-    gtag('event', goal, { link_url: h });
+    var ctx = {
+      link_url: h,
+      contact_page: window.vsPageLabel ? window.vsPageLabel() : location.pathname,
+      ai_source: (window.vsAi && window.vsAi()) || 'нет'
+    };
+    gtag('event', goal, ctx);
     if (/t\.me\/tribute/.test(h)) {
       var m = (a.textContent || '').replace(/\s/g, '').match(/(\d+)₽/);
       window.vsFb('InitiateCheckout', { value: m ? +m[1] : 0, currency: 'RUB', content_name: (a.textContent || '').trim() });
@@ -98,7 +179,7 @@
     } else {
       window.vsFb('Contact');
     }
-    if (window.ym && YM_ID) window.ym(YM_ID, 'reachGoal', goal);
+    if (window.ym && YM_ID) window.ym(YM_ID, 'reachGoal', goal, { page: ctx.contact_page, ai: ctx.ai_source });
   });
 
   if (choice === 'granted') { loadYM(); loadFB(); return; }
