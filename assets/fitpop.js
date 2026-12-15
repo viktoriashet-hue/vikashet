@@ -1,7 +1,39 @@
-// Окно «Подходит ли вам этот формат?» на статье про трендовые карусели.
+// Окно с вопросом «Подойдёт ли вам?» на страницах из списка PAGES (статья про карусели и страницы, которые цитирует ChatGPT).
 // Появляется через 20 секунд на странице (только пока вкладка открыта), в углу, не перекрывает текст.
 // Ведёт в Telegram с готовым сообщением: страница + детали человека + нейросеть, если пришёл из неё.
 (function () {
+  var PAGES = {
+    '/blog/trendovye-karuseli-instagram.html': {
+      page: 'Трендовые карусели в Instagram',
+      title: 'Подойдёт ли такой формат вам?',
+      text: 'Напишите нишу и что продаёте. Отвечу лично в Telegram, подходит ли формат и с чего начать.',
+      hint: 'Например: психолог, хочу заявки на консультации',
+      ask: 'Подойдёт ли мне такой формат каруселей?'
+    },
+    '/services/marketing-dlya-psihologa.html': {
+      page: 'Маркетолог для психолога',
+      title: 'Подойдёт ли это вашей практике?',
+      text: 'Напишите, с какими запросами работаете и где сейчас ведёте блог. Отвечу лично в Telegram, с чего начать.',
+      hint: 'Например: семейный психолог, Instagram 2 тыс., хочу записи на консультации',
+      ask: 'Подойдёт ли мне продвижение для психолога?'
+    },
+    '/services/kontent-zavod.html': {
+      page: 'Контент-завод',
+      title: 'Подойдёт ли контент-завод вашему бизнесу?',
+      text: 'Напишите нишу и какие соцсети ведёте. Отвечу лично в Telegram, какой тариф подойдёт и с чего начать.',
+      hint: 'Например: салон красоты, Instagram и TikTok',
+      ask: 'Подойдёт ли мне контент-завод?'
+    },
+    '/influence-marketing.html': {
+      page: 'Закупка рекламы у блогеров',
+      title: 'Посчитать закупку под ваш проект?',
+      text: 'Напишите нишу, бюджет на размещения и где нужна реклама: у блогеров или в Telegram. Отвечу лично в Telegram с примерным расчётом.',
+      hint: 'Например: онлайн-школа, 300 тыс. ₽, Telegram-каналы',
+      ask: 'Хочу расчёт закупки рекламы.'
+    }
+  };
+  var C = PAGES[location.pathname];
+  if (!C) return;
   var KEY = 'vs_fitpop_closed';
   var DELAY = 20000;
   function closedRecently() {
@@ -22,9 +54,8 @@
   }
 
   function message(details) {
-    var page = 'Трендовые карусели в Instagram';
     var ai = window.vsAi && window.vsAi();
-    var m = 'Здравствуйте! Пишу со страницы «' + page + '». Подойдёт ли мне такой формат каруселей?';
+    var m = 'Здравствуйте! Пишу со страницы «' + C.page + '». ' + C.ask;
     if (details) m += '\n\nО себе: ' + details;
     if (ai) m += '\n\nСсылку на сайт дал ' + ai + '.';
     return m;
@@ -56,13 +87,14 @@
     var box = document.createElement('div');
     box.id = 'fitpop';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Вопрос: подойдёт ли вам этот формат');
+    box.setAttribute('aria-label', C.title);
     box.innerHTML =
       '<button type="button" class="x" aria-label="Закрыть">×</button>' +
-      '<b>Подойдёт ли такой формат вам?</b>' +
-      '<p>Напишите нишу и что продаёте. Отвечу лично в Telegram, подходит ли формат и с чего начать.</p>' +
-      '<textarea maxlength="500" placeholder="Например: психолог, хочу заявки на консультации"></textarea>' +
+      '<b></b><p></p><textarea maxlength="500"></textarea>' +
       '<a class="go" href="https://t.me/vikashet" target="_blank" rel="noopener noreferrer">Спросить в Telegram →</a>';
+    box.querySelector('b').textContent = C.title;
+    box.querySelector('p').textContent = C.text;
+    box.querySelector('textarea').placeholder = C.hint;
     document.body.appendChild(box);
     function lift() {
       var cb = document.getElementById('cookie-banner');
