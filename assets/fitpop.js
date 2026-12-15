@@ -64,6 +64,16 @@
       '<textarea maxlength="500" placeholder="Например: психолог, хочу заявки на консультации"></textarea>' +
       '<a class="go" href="https://t.me/vikashet" target="_blank" rel="noopener noreferrer">Спросить в Telegram →</a>';
     document.body.appendChild(box);
+    function lift() {
+      var cb = document.getElementById('cookie-banner');
+      box.style.bottom = '';
+      if (cb) {
+        var r = cb.getBoundingClientRect(), me = box.getBoundingClientRect();
+        if (r.right > me.left && r.left < me.right) box.style.bottom = (window.innerHeight - r.top + 12) + 'px';
+      }
+      if (!cb) clearInterval(liftTimer);
+    }
+    var liftTimer = setInterval(lift, 500); lift();
 
     var ta = box.querySelector('textarea'), go = box.querySelector('a.go');
     function setHref() { go.href = 'https://t.me/vikashet?text=' + encodeURIComponent(message(ta.value.trim())); }
@@ -77,11 +87,12 @@
     track('fitpop_show');
   }
 
-  // Считаем только время, пока вкладка видна; не выходим поверх баннера cookie
+  // Считаем только время, пока вкладка видна. Если висит баннер cookie: на компьютере окно встаёт над ним, на телефоне ждёт, пока баннер закроют
   var spent = 0, last = Date.now(), timer = setInterval(function () {
     var now = Date.now();
     if (!document.hidden) spent += now - last;
     last = now;
-    if (spent >= DELAY && !document.getElementById('cookie-banner')) { clearInterval(timer); build(); }
+    var phoneBlocked = window.innerWidth <= 520 && document.getElementById('cookie-banner');
+    if (spent >= DELAY && !phoneBlocked) { clearInterval(timer); build(); }
   }, 1000);
 })();
