@@ -109,12 +109,14 @@ ul.bullets li{margin-bottom:10px}
     <a class="cta" href="https://t.me/vikashet" target="_blank">Записаться на стратегическую сессию →</a>
   </div>
 
+
+<nav class="more-links" aria-label="Ещё кейсы и услуги" style="margin:2.5rem auto 0;max-width:760px;padding:0 1rem"><h2 style="font-size:1.1rem;margin:0 0 .6rem">Ещё кейсы и услуги</h2><ul style="margin:0;padding-left:1.2rem;line-height:1.9"><li><a href="../services/prodvizhenie-marafonov-i-vebinarov.html">Продвижение марафонов и вебинаров</a></li><li><a href="../services/target-instagram-tiktok.html">Таргет в Instagram и TikTok</a></li><li><a href="doctors-marathon.html">Кейс: марафоны «Онлайн-поликлиника»</a></li><li><a href="marketing-metrics.html">Кейсы: воронки и юнит-экономика</a></li><li><a href="../services/kontent-zavod.html">Контент-завод на ИИ</a></li><li><a href="../index.html#cases">Все кейсы и услуги</a></li></ul></nav>
 </article>
 
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Скриншот крупно"></div>
 
 <script>
-function openLightbox(el){const src=el.querySelector('img').src;document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('open');}
+function openLightbox(el){const src=el.querySelector('img').src;document.getElementById('lightbox-img').src=src;document.getElementById('lightbox-img').alt=el.querySelector('img').alt||document.getElementById('lightbox-img').alt;document.getElementById('lightbox').classList.add('open');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('open');});
 </script>
 </body>
