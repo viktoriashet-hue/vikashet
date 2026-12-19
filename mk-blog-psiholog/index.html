@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://vikashet.com/mk-blog-psiholog/og.jpg">
 <meta property="og:url" content="https://vikashet.com/mk-blog-psiholog/">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +39,7 @@ img{display:block;max-width:100%}
 .top b{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 </style>
-<header class="top"><div class="w"><b>Блог с нуля для психолога</b><a class="btn pay" href="#uchastie">Участвовать за 5 €</a></div></header>
+<header class="top"><div class="w"><b>Блог с нуля для психолога</b><a class="btn pay" data-goal="mk_blog_pay" href="#uchastie">Участвовать за 5 €</a></div></header>
 
 <style>
 .hero{padding:64px 0 72px;background:radial-gradient(ellipse at 15% 0%,#5a1622 0%,rgba(90,22,34,0) 60%),radial-gradient(ellipse at 90% 80%,rgba(200,169,110,.10),transparent 60%)}
@@ -61,7 +62,7 @@ img{display:block;max-width:100%}
     <h1>Блог с нуля <i>для психолога</i></h1>
     <p class="lead">Мастер-класс о том, как завести Телеграм-канал, который приводит не только подписчиков, но и заявки на консультации. Без танцев, без съёмок лица и без «впаривания».</p>
     <div class="facts"><span>1,5 часа в прямом эфире</span><span>Задания на неделю</span><span>Запись на 7 дней</span></div>
-    <a class="btn pay" href="#uchastie">Участвовать за 5 €</a>
+    <a class="btn pay" data-goal="mk_blog_pay" href="#uchastie">Участвовать за 5 €</a>
     <p class="note">Оплата через Tribute в Телеграме. Доступ приходит сразу после оплаты.</p>
   </div>
   <div class="shot">
@@ -212,7 +213,7 @@ img{display:block;max-width:100%}
         <li>Закрытый чат участников</li>
         <li>Запись эфира на 7 дней</li>
       </ul>
-      <a class="btn pay" href="#uchastie">Оплатить участие через Tribute</a>
+      <a class="btn pay" data-goal="mk_blog_pay" href="#uchastie">Оплатить участие через Tribute</a>
       <p class="note">Откроется бот @tribute в Телеграме. Оплата картой, ссылка на чат участников придёт сразу.</p>
     </div>
     <div>
@@ -251,7 +252,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 <section class="fin"><div class="w">
   <h2>Начните январь с готовым каналом</h2>
   <p>27 декабря — последнее воскресенье года. Хороший повод закрыть вопрос с блогом за неделю, а не откладывать его ещё на год.</p>
-  <a class="btn pay" href="#uchastie">Участвовать за 5 €</a>
+  <a class="btn pay" data-goal="mk_blog_pay" href="#uchastie">Участвовать за 5 €</a>
 </div></section>
 <footer><div class="w">Мастер-класс «Блог с нуля для психолога» · онлайн · 27 декабря 2026</div></footer>
 
@@ -260,6 +261,10 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
   // Ссылка на товар в Tribute: вставить сюда, когда товар создан
   const PAY = "https://web.tribute.tg/p/OGE";
   if (PAY) document.querySelectorAll('a.pay').forEach(a => { a.href = PAY; a.target = "_blank"; a.rel = "noopener"; });
+  // Meta-пиксель: начало оплаты (5 €)
+  document.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('a.pay') && window.vsFb) window.vsFb('InitiateCheckout', { value: 5, currency: 'EUR', content_name: 'МК Блог с нуля для психолога' });
+  }, true);
 }
 </script>
 </body>
