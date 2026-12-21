@@ -197,13 +197,13 @@
       '<button type="button" data-c="yes">Принять</button></div>';
     var s = document.createElement('style');
     s.textContent =
-      '#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:620px;margin:0 auto;z-index:9999;' +
+      '#cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:min(620px,calc(100vw - 32px));margin:0 auto;z-index:9999;' +
       'background:#1A1A1A;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;' +
       'font:500 14px/1.5 Manrope,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;gap:14px;align-items:center;flex-wrap:wrap}' +
-      '#cookie-banner p{flex:1 1 300px;margin:0;color:#ccc}#cookie-banner a{color:#A855F7}' +
-      '#cookie-banner div{display:flex;gap:8px}#cookie-banner button{cursor:pointer;border-radius:10px;padding:9px 14px;' +
+      '#cookie-banner,#cookie-banner *{box-sizing:border-box}#cookie-banner p{flex:1 1 220px;min-width:0;margin:0;color:#ccc}#cookie-banner a{color:#A855F7}' +
+      '#cookie-banner div{display:flex;flex-wrap:wrap;gap:8px}#cookie-banner button{cursor:pointer;border-radius:10px;padding:9px 14px;' +
       'font:700 13px Manrope,system-ui,sans-serif;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff}' +
-      '#cookie-banner button[data-c=yes]{background:#E8372C;border-color:#E8372C}';
+      '#cookie-banner button{flex:1 1 auto;min-width:0}#cookie-banner button[data-c=yes]{background:#E8372C;border-color:#E8372C}';
     document.head.appendChild(s);
     document.body.appendChild(b);
     b.addEventListener('click', function (e) {

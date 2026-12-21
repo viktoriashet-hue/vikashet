@@ -117,6 +117,7 @@ table.cmp td:first-child{color:var(--text);font-weight:600}
 <!-- seo:end -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://vikashet.com/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://vikashet.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Контент-завод на ИИ: что это и как сделать для эксперта", "item": "https://vikashet.com/blog/kontent-zavod-na-ii.html"}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог vikashet.com" href="https://vikashet.com/blog/rss.xml">
+<style>@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))!important}.flow .st{min-width:0;padding:12px;overflow-wrap:anywhere;hyphens:auto}}</style>
 </head>
 <body>
 <div class="topbar"><div class="container"><a class="back" href="../">← На главную</a></div></div>
@@ -230,11 +231,11 @@ table.cmp td:first-child{color:var(--text);font-weight:600}
 
 <h2>Контент-завод на Claude или на n8n</h2>
 <p>Это самый частый вопрос, и на него часто отвечают неправильно. n8n — это конструктор автоматизаций: он соединяет сервисы и передаёт данные по цепочке. Сам по себе он не пишет и не думает, ему всё равно нужна нейросеть внутри. Claude — это и есть нейросеть, которая пишет, помнит правила и сама пишет код для выкладки.</p>
-<table class="cmp"><tr><th></th><th>n8n</th><th>Claude</th></tr>
+<div class="tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%"><table class="cmp"><tr><th></th><th>n8n</th><th>Claude</th></tr>
 <tr><td>Что это</td><td>конструктор цепочек из блоков</td><td>нейросеть с проектами, памятью и навыками</td></tr>
 <tr><td>Качество текста</td><td>зависит от подключённой нейросети и промта</td><td>пишет голосом аккаунта по сохранённым правилам</td></tr>
 <tr><td>Когда площадка поменяла правила</td><td>пересобирать цепочку вручную</td><td>описать словами, Claude перепишет сам</td></tr>
-<tr><td>Кому подходит</td><td>тем, кто любит техническую настройку</td><td>тем, кому важны смыслы и скорость правок</td></tr></table>
+<tr><td>Кому подходит</td><td>тем, кто любит техническую настройку</td><td>тем, кому важны смыслы и скорость правок</td></tr></table></div>
 <blockquote class="callout"><p>Я выбрала Claude, потому что узкое место у меня в смыслах. Передать данные из сервиса в сервис умеет кто угодно. Текст, который звучит как ИИ, площадка не двигает, сколько бы его ни было.</p></blockquote>
 <p>Кстати, создатели той самой ИИ-бабушки Granny Spills работают так же. По данным TIME, они обучают Claude на своих прошлых видео, он придумывает новые идеи и сценарии, и один ролик делается за 5–10 минут вместо съёмок и монтажа.</p>
 <figure class="proof"><img src="../images/blog-cz-proof-7-time-claude.jpg" alt="Создатели Granny Spills пишут сценарии с помощью Claude — TIME" loading="lazy"></figure>
