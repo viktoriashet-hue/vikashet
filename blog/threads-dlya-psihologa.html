@@ -78,6 +78,48 @@ blockquote.ex strong{color:var(--text)}
 <!-- seo:end -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как работает Threads для продвижения экспертов?", "acceptedAnswer": {"@type": "Answer", "text": "Threads приводит подписчиков без бюджета, если выпускать ветки, а не одиночные посты. Я ставлю до 3 веток в день на аккаунт, раз в три дня повторяю темы, которые уже залетели, и в конце каждой ветки даю одну ссылку на Telegram-канал."}}, {"@type": "Question", "name": "Сколько веток в день публиковать психологу в Threads?", "acceptedAnswer": {"@type": "Answer", "text": "Я ставлю до трёх веток в день на аккаунт с равными промежутками. Новому аккаунту лучше начать с одной-двух и смотреть на охваты."}}, {"@type": "Question", "name": "Чем ветка лучше одиночного поста?", "acceptedAnswer": {"@type": "Answer", "text": "Ветку дочитывают дольше, и площадка чаще показывает её в рекомендациях. Важно публиковать её цепочкой, где каждая часть отвечает на предыдущую."}}, {"@type": "Question", "name": "Можно ли повторять старые ветки?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Я раз в три дня повторяю ветки, которые выстрелили: новые люди их не видели, а тема уже доказала, что работает."}}, {"@type": "Question", "name": "Как перевести подписчиков из Threads в Telegram?", "acceptedAnswer": {"@type": "Answer", "text": "Одна понятная ссылка на канал в конце ветки и закреплённый пост с подарком за подписку. Подробная схема — в статье «Threads → Telegram»."}}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Блог vikashet.com" href="https://vikashet.com/blog/rss.xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+.mo{--g:#c9a86a;--iv:#ecebe6;background:radial-gradient(700px 300px at 80% 0%,rgba(201,168,106,.08),transparent 70%),#0d0e14;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:30px 26px;margin:28px 0;color:var(--iv);overflow:hidden}
+.mo .k{font:600 .72rem Manrope;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin:0 0 10px}
+.mo .t{font:400 clamp(1.6rem,4vw,2.3rem)/1.15 'Cormorant Garamond',Georgia,serif;margin:0 0 22px;color:var(--iv)}
+.mo .t em{color:var(--g)}
+/* flow Threads -> Telegram */
+.flow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flow .node{display:flex;flex-direction:column;align-items:center;gap:10px;flex:0 0 auto;width:110px;text-align:center}
+.flow .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(236,235,230,.35);background:#14151f}
+.flow .at{font:700 46px/1 Manrope;color:var(--iv);transform:translateY(-3px)}
+.flow .lb{font:600 .8rem Manrope;color:var(--iv)}.flow .sb{font:500 .74rem Manrope;color:#8a8ca0;margin-top:-6px}
+.flow .road{position:relative;flex:1;height:76px}
+.flow .road:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(201,168,106,.35)}
+.flow .dot{position:absolute;top:calc(50% - 7px);left:0;width:14px;height:14px;border-radius:4px;background:var(--g);box-shadow:0 0 12px rgba(201,168,106,.7);animation:mv 3.6s linear infinite;opacity:0}
+.flow .dot:nth-child(2){animation-delay:1.2s}.flow .dot:nth-child(3){animation-delay:2.4s}
+@keyframes mv{0%{left:0;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+.flow .pl{animation:bob 3.6s ease-in-out infinite}@keyframes bob{50%{transform:translate(3px,-4px) rotate(-4deg)}}
+/* thread */
+.thr{list-style:none;margin:0;padding:0}
+.thr li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:0 0 20px;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.thr li:before{content:"";position:absolute;left:21px;top:46px;bottom:4px;width:2px;background:rgba(236,235,230,.18)}
+.thr li:last-child:before{display:none}
+.thr .av{width:44px;height:44px;border-radius:50%;background:#14151f;border:1.5px solid rgba(201,168,106,.6);display:grid;place-items:center;font:700 22px/1 Manrope;color:var(--g)}
+.thr b{display:block;font:600 1.02rem/1.35 Manrope;color:var(--iv);margin-top:2px}
+.thr span{display:block;font:400 .9rem/1.45 Manrope;color:#a9a9b6;margin-top:4px}
+.thr .n{font:400 1.1rem 'Cormorant Garamond',Georgia,serif;color:var(--g);margin-right:6px}
+.mo.on .thr li{opacity:1;transform:none}
+.mo.on .thr li:nth-child(2){transition-delay:.35s}.mo.on .thr li:nth-child(3){transition-delay:.7s}.mo.on .thr li:nth-child(4){transition-delay:1.05s}
+/* stats */
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st{background:#14151f;border:1px solid #262838;border-radius:10px;padding:20px 20px 16px;opacity:0;transform:scale(.97);transition:opacity .6s,transform .6s}
+.mo.on .st{opacity:1;transform:none}.mo.on .st:nth-child(2){transition-delay:.2s}.mo.on .st:nth-child(3){transition-delay:.4s}.mo.on .st:nth-child(4){transition-delay:.6s}
+.st .v{font:400 clamp(2rem,5vw,2.8rem)/1 'Cormorant Garamond',Georgia,serif;color:var(--g);margin-bottom:10px}
+.st p{margin:0 0 8px;font:500 .92rem/1.45 Manrope;color:var(--iv)}
+.st small{font:600 .68rem Manrope;letter-spacing:.12em;text-transform:uppercase;color:#6e7086}
+.st .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin:10px 0 10px;overflow:hidden}
+.st .bar i{display:block;height:100%;width:0;background:var(--g);transition:width 1.6s ease .3s}
+.mo.on .st .bar i{width:var(--w)}
+@media (max-width:640px){.stg{grid-template-columns:1fr}.flow .node{width:84px}.flow .ic{width:60px;height:60px}.flow .at{font-size:36px}}
+@media (prefers-reduced-motion:reduce){.flow .dot,.flow .pl{animation:none}.flow .dot{opacity:1;left:45%}.thr li,.st{opacity:1;transform:none;transition:none}.st .bar i{transition:none;width:var(--w)}}
+</style>
 </head>
 <body>
 
@@ -102,10 +144,13 @@ blockquote.ex strong{color:var(--text)}
   <p>Пока многие эксперты сомневаются, стоит ли туда идти, площадка выросла. В июне 2026 года Meta <a href="https://about.fb.com/news/2026/06/meta-launching-new-features-500-million-monthly-threads-users" target="_blank" rel="noopener">объявила</a>, что у Threads <strong>500 млн активных пользователей в месяц</strong>. А по данным Similarweb (<a href="https://techcrunch.com/2026/01/18/threads-edges-out-x-in-daily-mobile-users-new-data-shows/" target="_blank" rel="noopener">TechCrunch</a>), ещё 7 января 2026-го мобильное приложение Threads обогнало X по дневной аудитории: 141,5 млн против 125 млн.</p>
   <p>Для психолога это хорошая новость. Площадка огромная, а по моим ощущениям выделиться там пока проще, чем в перегретом Instagram.</p>
 
-  <div class="cover-card">
-    <div class="cover-phone"><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
-    <div class="cover-arrow">→</div>
-    <div class="cover-caption">Threads → Telegram</div>
+  <div class="mo" role="img" aria-label="Схема: Threads собирает охват, ветки ведут подписчиков в Telegram-канал, где появляются доверие и заявки">
+    <p class="k">Моя схема</p>
+    <div class="flow">
+      <div class="node"><div class="ic"><span class="at">@</span></div><div class="lb">Threads</div><div class="sb">охват</div></div>
+      <div class="road"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="node"><div class="ic"><svg class="pl" width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M21.5 3.5 2.8 10.9c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.6.1 1.8-.7l3.1-15.3c.2-1-.8-1.8-1.6-1.4Z" stroke="#c9a86a" stroke-width="1.6" stroke-linejoin="round"/><path d="m7.5 14.3 9.5-6.6-7 7.8" stroke="#c9a86a" stroke-width="1.6" stroke-linejoin="round"/></svg></div><div class="lb">Telegram</div><div class="sb">доверие и заявки</div></div>
+    </div>
   </div>
   <p class="infocard-cap">Моя схема: Threads собирает охват, Telegram превращает его в доверие и заявки</p>
 
@@ -124,13 +169,31 @@ blockquote.ex strong{color:var(--text)}
   <p>Самая дорогая ошибка в Threads — писать «из головы». Я сначала ищу ветки, которые уже набрали просмотры у других авторов в моей нише, и разбираю, на чём они держатся: хук, обещание, шаги. Потом пишу свою ветку с другим содержанием, но той же силой хука.</p>
   <p>Чтобы не листать ленту часами, я сделала для этого бота: <a href="https://t.me/TopKont_bot" target="_blank" rel="noopener">@TopKont_bot</a> находит топовые ветки Threads по теме в пару кликов и даёт их скачать для разбора.</p>
 
-  <figure class="kartinka" style="margin:28px 0"><img src="../images/kartinki/threads-psy-2-ritm.jpg" alt="Инфографика: ритм публикаций — Threads для психолога: подписчики в Telegram и монетизация" loading="lazy" width="1800" height="1160" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.1)"></figure>
+  <div class="mo mo-io" role="img" aria-label="Ритм публикаций в Threads: 3 ветки в день, каждый понедельник просмотры за неделю, раз в три дня день повторов, в конце ветки одна ссылка на канал">
+    <p class="k">Как это устроено у меня</p>
+    <p class="t">Ритм, который <em>работает</em></p>
+    <ul class="thr">
+      <li><div class="av">@</div><div><b><span class="n" style="display:inline">01</span>3 ветки в день на аккаунт</b><span>с равными промежутками</span></div></li>
+      <li><div class="av">@</div><div><b><span class="n" style="display:inline">02</span>Каждый понедельник — просмотры за неделю</b><span>выстрелившие ветки не выбрасываю</span></div></li>
+      <li><div class="av">@</div><div><b><span class="n" style="display:inline">03</span>Раз в три дня — день повторов</b><span>новые люди их не видели, тема уже цепляет</span></div></li>
+      <li><div class="av">@</div><div><b><span class="n" style="display:inline">04</span>В конце ветки — одна ссылка на канал</b><span>понятная, без вариантов на выбор</span></div></li>
+    </ul>
+  </div>
 <h2>Что говорят чужие кейсы</h2>
   <p><strong>Охват без бюджета.</strong> Сооснователь сервиса витаминов Halsa рассказал Т-Банку, что за два месяца в Threads набрал 200 подписчиков и больше 400 000 просмотров. Писал через день и не тратил денег на продвижение. Подписчиков мало, а просмотров много — для Threads это нормально: здесь вас читают в рекомендациях, а не в подписках.</p>
   <p><strong>Общение решает.</strong> Сервис Sendible собрал на своём аккаунте 197 000 органических просмотров за второй квартал 2026 года. Они выходили каждый день и отвечали на каждый комментарий. Когда ежедневное общение поставили на паузу, вовлечённость упала вдвое.</p>
   <p>Вывод для психолога простой: регулярность и ответы в комментариях важнее, чем идеальный текст.</p>
 
-  <figure class="kartinka" style="margin:28px 0"><img src="../images/kartinki/threads-psy-5-chuzhie-keysy.jpg" alt="Инфографика: чужие кейсы в Threads — Halsa 400 000+ просмотров и 200 подписчиков за 2 месяца, Sendible 197 000 органических просмотров, вовлечённость вдвое ниже без общения" loading="lazy" width="1800" height="1230" style="width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.1)"></figure>
+  <div class="mo mo-io" role="img" aria-label="Чужие кейсы в Threads: Halsa — больше 400 000 просмотров и 200 подписчиков за 2 месяца; Sendible — 197 000 органических просмотров за второй квартал 2026; без ежедневного общения вовлечённость упала вдвое">
+    <p class="k">Чужие кейсы</p>
+    <p class="t">Охват без бюджета — <em>что вышло у других</em></p>
+    <div class="stg">
+      <div class="st"><div class="v" data-to="400000" data-suf="+">0</div><div class="bar"><i style="--w:100%"></i></div><p>просмотров за 2 месяца без денег на продвижение, публикации через день</p><small>Halsa, рассказ для Т-Банка</small></div>
+      <div class="st"><div class="v" data-to="200">0</div><div class="bar"><i style="--w:6%"></i></div><p>подписчиков за те же 2 месяца: в Threads читают в рекомендациях, а не в подписках</p><small>Halsa, рассказ для Т-Банка</small></div>
+      <div class="st"><div class="v" data-to="197000">0</div><div class="bar"><i style="--w:49%"></i></div><p>органических просмотров за II квартал 2026: каждый день пост и ответ на каждый комментарий</p><small>Sendible</small></div>
+      <div class="st"><div class="v" data-fix="×0,5">×1</div><div class="bar"><i style="--w:50%"></i></div><p>вовлечённость, когда ежедневное общение поставили на паузу</p><small>Sendible</small></div>
+    </div>
+  </div>
 <h2>Можно ли заработать на самом Threads</h2>
   <blockquote class="ex"><strong>Программы бонусов и реклама в Threads доступны не во всех странах. Проверяйте условия в официальных материалах Meta, прежде чем на них рассчитывать.</strong></blockquote>
   <p>Встречаются истории про бонусы от площадки, спонсорские интеграции и партнёрские ссылки. Но для психолога из России или Казахстана я на это не ставлю. Рабочий путь другой: Threads даёт охват, а деньги приносят ваши собственные продукты и консультации.</p>
@@ -169,7 +232,17 @@ blockquote.ex strong{color:var(--text)}
 
   <div class="tg-cta">
     <h3>Больше материалов — в моём Telegram-блоге</h3>
-    <p>В канале собраны материалы для психологов и экспертов о продвижении, монетизации и контент-системе:</p>
+    <p>В канале собраны материалы для психологов и экспертов о продвижении, монетизации и контент-системе. По Threads там есть:</p>
+    <ul class="bullets">
+      <li>видео «Threads 2026: как работают алгоритмы и как набрать подписчиков»;</li>
+      <li>видео «Психолог + ИИ-агент: ветки Threads за 3 шага» — контент, клиенты, автоматизация;</li>
+      <li>разборы блогов в Threads: коуча — почему нет заявок, и психолога — почему заявки случайные и нестабильные;</li>
+      <li>зачем психологу заводить Threads именно сейчас;</li>
+      <li>7 терапевтических приёмов, которые превращают истории в посты, работающие как реклама практики;</li>
+      <li>высокоохватный промт для Threads;</li>
+      <li>вирусный рилс психологу для роста Telegram-канала;</li>
+      <li>7-дневный прогрев психологу для записи на консультации.</li>
+    </ul>
     <a class="cta" href="https://t.me/+7npkNVNyKos2NWYy" target="_blank" rel="noopener">Перейти в Telegram-блог →</a>
   </div>
 
@@ -197,5 +270,11 @@ blockquote.ex strong{color:var(--text)}
 <!-- side:start -->
 <style>.side{display:none}@media(min-width:1140px){body .container{margin-left:max(16px,calc(50vw - 560px));margin-right:auto}.side{display:block;position:fixed;top:96px;left:calc(max(16px,calc(50vw - 560px)) + 850px);width:250px;z-index:5;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s}.side.on{opacity:1;transform:none;pointer-events:auto}}.side h3{font:700 .68rem/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:0 0 10px}.side a.sc{display:block;background:#1A1A1A;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 14px;margin-bottom:8px;text-decoration:none;transition:border-color .2s}.side a.sc:hover{border-color:rgba(168,85,247,.5)}.side a.sc i{display:block;font:normal 700 .6rem/1 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A855F7;margin-bottom:6px}.side a.sc.case i{color:#ff8a82}.side a.sc b{display:block;color:#fff;font-size:.88rem;line-height:1.3}.side .sg{margin-bottom:20px}.side a.stg{display:block;text-align:center;background:#A855F7;color:#fff;font:700 .85rem Manrope,sans-serif;padding:12px;border-radius:12px;text-decoration:none}.side a.stg:hover{background:#9333ea}</style><aside class="side" id="side" aria-label="Ещё материалы"><div class="sg"><h3>Ещё в блоге</h3><a class="sc" href="trendovye-karuseli-instagram.html"><i>Карусели · тренды</i><b>Трендовые посты-карусели: 6 форматов, которые дают охваты</b></a><a class="sc" href="kontent-zavod-na-ii.html"><i>Контент-завод · ИИ</i><b>Контент-завод на ИИ: что это и как он продвигает экспертов и бренды</b></a><a class="sc" href="instagram-karuseli-dlya-psihologov.html"><i>Instagram</i><b>Карусели в Instagram для психолога</b></a></div><div class="sg"><h3>Кейсы</h3><a class="sc case" href="../cases/quantum-razbory.html"><i>Кейс</i><b>«Квантовые разборы»</b></a><a class="sc case" href="../cases/hypnosis-expert.html"><i>Кейс</i><b>Эксперт-гипнолог</b></a></div><a class="stg" href="https://t.me/+VHWECqAI3kg3MzFi" target="_blank" rel="noopener">Мой Telegram-канал →</a></aside><script>(function(){var s=document.getElementById("side");if(!s)return;var r=document.querySelector(".rel");function u(){var show=true;if(r){var t=r.getBoundingClientRect().top;if(t<window.innerHeight)show=false}s.classList.toggle("on",show)}window.addEventListener("scroll",u,{passive:true});u()})();</script>
 <!-- side:end -->
+<script>
+(function(){var fmt=function(n){return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')};
+var run=function(box){box.classList.add('on');box.querySelectorAll('.v').forEach(function(v){if(v.dataset.fix){setTimeout(function(){v.textContent=v.dataset.fix},900);return}var to=+v.dataset.to,suf=v.dataset.suf||'',t0=null;var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){v.textContent=fmt(to)+suf;return}var step=function(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1600);k=1-Math.pow(1-k,3);v.textContent=fmt(Math.round(to*k))+(k===1?suf:'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+var boxes=document.querySelectorAll('.mo-io');if(!('IntersectionObserver' in window)){boxes.forEach(run);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.35});boxes.forEach(function(b){io.observe(b)})})();
+</script>
 </body>
 </html>
