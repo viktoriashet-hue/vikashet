@@ -114,6 +114,15 @@
   } catch (e) {}
   gtag('config', GA_ID, INTERNAL ? { traffic_type: 'internal' } : {});
 
+  // --- Cloudflare Web Analytics: без cookie и без личных данных, поэтому грузится сразу, без согласия ---
+  if (!INTERNAL) {
+    var cf = document.createElement('script');
+    cf.defer = true;
+    cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cf.setAttribute('data-cf-beacon', '{"token": "05ec622ef2664569bb67cd187f08499b"}');
+    document.head.appendChild(cf);
+  }
+
   // --- Яндекс Метрика (только после согласия) ---
   var ymLoaded = false;
   function loadYM() {
