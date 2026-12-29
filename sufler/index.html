@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Суфлёр</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0d10;color:#fff;color-scheme:dark;font:16px/1.4 Manrope,system-ui,Arial,sans-serif;overflow:hidden}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border:0;border-radius:10px;background:#272a31;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+.bar{display:flex;gap:12px;align-items:center;padding:10px 16px;background:#17191e}
+#jump{flex:1;max-width:520px;text-overflow:ellipsis}
+#left{margin-inline-start:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage{grid-row:2;position:relative;overflow:hidden}
+#roll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#roll::-webkit-scrollbar{display:none}
+#text{max-width:21em;margin:auto;padding:34vh 20px 70vh;font-size:var(--fs);line-height:1.35;font-weight:600;overflow-wrap:break-word}
+#text p{margin:0 0 .6em}
+#text h2{margin:1.1em 0 .5em;font-size:max(15px,.36em);font-weight:600;color:#ff8a73}
+.mir #text{transform:scaleX(-1)}
+#line{position:absolute;left:0;right:0;top:34vh;height:0;pointer-events:none}
+#line::before,#line::after{content:"";position:absolute;top:.2em;font-size:var(--fs);border:12px solid transparent}
+#line::before{left:0;border-left-color:#e8492e}#line::after{right:0;border-right-color:#e8492e}
+#count{position:absolute;inset:0;display:none;place-items:center;font-size:32vh;font-weight:700;background:#0c0d10cc;pointer-events:none}
+#ctl{grid-row:3;flex-wrap:wrap;justify-content:center}
+#play{background:#e8492e;color:#fff;font-weight:700;min-width:130px}
+.set{display:flex;align-items:center;gap:6px}
+.set b{min-width:92px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.set button{width:44px;padding:0;font-size:22px}
+[aria-pressed=true]{background:#fff;color:#0c0d10}
+#edit{position:fixed;inset:0;background:#17191e;padding:16px;display:none;grid-template-rows:auto auto 1fr auto;gap:12px}
+#edit.on{display:grid}#edit h1{margin:0;font-size:24px}#edit p{margin:0;color:#c9ccd3}
+#src{width:100%;background:#0c0d10;border:1px solid #4a4e58;border-radius:10px;padding:14px;resize:none;font-size:17px;line-height:1.5}
+#edit div{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px),(max-height:520px){.go .bar{display:none}#play{flex:1 1 100%;min-height:56px;font-size:19px}}
+@media(max-height:520px){#play{flex:0 1 auto;min-height:44px}}
+@media(max-width:600px){.bar{gap:8px;padding:8px 10px}.set b{min-width:74px;font-size:14px}#text{padding-inline:26px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+</head><body>
+<div id="app">
+<div class="bar"><select id="jump" aria-label="Перейти к слайду"></select><span id="left" aria-live="off"></span></div>
+<div id="stage"><div id="roll" tabindex="0" aria-label="Текст суфлёра"><div id="text"></div></div><div id="line"></div><div id="count"></div></div>
+<div class="bar" id="ctl">
+<button id="play">Старт</button>
+<div class="set"><button id="slower" aria-label="Медленнее">−</button><b id="wpm"></b><button id="faster" aria-label="Быстрее">+</button></div>
+<div class="set"><button id="smaller" aria-label="Мельче">−</button><b id="size"></b><button id="bigger" aria-label="Крупнее">+</button></div>
+<button id="mirror" aria-pressed="false">Зеркало</button>
+<button id="top">В начало</button>
+<button id="full">Весь экран</button>
+<button id="open">Свой текст</button>
+</div></div>
+<div id="edit" role="dialog" aria-label="Текст суфлёра"><h1>Текст суфлёра</h1>
+<p>Вставь свой текст. Строка с решёткой в начале станет меткой слайда, вслух её не читают.</p>
+<textarea id="src" aria-label="Текст"></textarea>
+<div><button id="save" style="background:#e8492e;font-weight:700">Готово</button><button id="orig">Вернуть сценарий про ИИ</button><button id="cancel">Отмена</button></div></div>
+<textarea id="base" hidden># Слайд 1. Начало
+Парень из Алматы выиграл суд у полиции с ChatGPT в ухе. Американская семья сбила больничный счёт со 195 тысяч долларов до 33. А один мужчина послушал ту же нейросеть и три недели лежал в больнице с галлюцинациями.
+Инструмент один. Почему результат такой разный? Я собрала реальные истории, у каждой есть скрин и источник. В середине будет тот самый случай с больницей, там ошибка, которую может сделать каждый. А в конце дам пять фраз, с которых начинать разговор с ИИ, чтобы оказаться в первой половине списка.
+
+# Слайд 2. Мем: зевок
+Нам обещали, что ИИ освободит кучу времени. Ага. Третий час прошу его написать покороче.
+
+# Слайд 3. Алматы, штраф
+Начнём со своих. Кенжебек Исмаилов получил штраф за автобусную полосу, около 5 800 тенге. Он объезжал машину, которая встала перед ним. Пожаловался в полицию, жалобу отклонили.
+Дальше ему помогал ChatGPT: составил иск, а на заседании подсказывал ответы. Суд признал штраф незаконным. Сам он написал, что судился из принципа. Вот это я понимаю, хобби.
+Возьми себе: перед любой жалобой спроси, какие доказательства собрать. Кенжебек сначала увидел видео с места, а потом пошёл в суд.
+
+# Слайд 4. Казахстан, чужой Netflix
+Юлия Губанова просыпается, а с карты ИП списали 13 тысяч за Netflix. Аккаунта у неё там нет. Банк полчаса советовал заблокировать карту и приехать в отделение.
+Gemini подсказал другое: написать в живой чат самого Netflix. И составил текст на английском. По её словам, через пять минут консультант удалил чужой аккаунт и оформил возврат. Обрати внимание, деньги вернул человек. Нейросеть показала, в какую дверь стучать.
+Возьми себе: если тебя гоняют по кругу, спроси, кто ещё может решить этот вопрос и как до него дойти.
+
+# Слайд 5. Мем: спасибо за подписку
+Где-то сидит человек и очень доволен твоей подпиской. Но 13 тысяч это разминка, дальше суммы крупнее.
+
+# Слайд 6. Авиакомпания
+Семья из четырёх человек летит из Осло в Нью-Йорк, рейс переносят на утро. Авиакомпания щедро предлагает 25 долларов на еду. На всех.
+Отец семейства загрузил письмо в ChatGPT и узнал, что по европейским правилам каждому положено по 600 евро. Дальше жалоба, потом иск в норвежский суд. Одиннадцать месяцев упрямства, и ему выплатили 4 760 долларов. Он сам говорит: ИИ дело не выиграл, он сэкономил на юристе.
+Возьми себе: получила отписку или купон на кофе, загрузи письмо и спроси, что тебе положено по закону. И попроси ссылку на сам закон.
+
+# Слайд 7. Мем: 25 долларов на всех
+Так и вижу, как они это обсуждали.
+
+# Слайд 8. Травма на стройке
+Россия, автомеханик из Тольятти. Подрабатывал на стройке, повредил ногу, вместо трудового договора у него был подряд. Юриста не нанимал, иск составила нейросеть.
+Первый суд он проиграл. Многие тут бы и закончили. Он подал апелляцию и получил 3,4 миллиона рублей.
+Возьми себе: отказ тоже загружай. Спроси, на чём он держится и какой срок на обжалование. Срок обязательно проверь сама, его пропускать нельзя.
+
+# Слайд 9. Мем: это снова я
+Вот так и выглядит апелляция. «Уважаемый суд, это снова я».
+
+# Слайд 10. Южная Корея
+Южная Корея, совсем свежее, декабрь. Муж вместо юриста защищал жену в споре со страховой, законы разбирал с ChatGPT. Страховую обязали выплатить всю сумму.
+А дальше самая крупная сумма в этом ролике, и там уже без шуток.
+
+# Слайд 11. Счёт из больницы
+У американца Мэтта Розенберга умер родственник. За четыре часа в больнице семье выставили 195 тысяч долларов.
+Мэтт выпросил подробный счёт с кодами и загрузил в Claude. Нейросеть заметила, что за процедуру взяли дважды: целиком и ещё раз по частям. Он перепроверил главное, написал больнице письмо и торговался. Сошлись примерно на 33 тысячах. Его пост посмотрели почти 800 тысяч раз. Издание Tom’s Hardware предупредило, что независимо историю не проверяло, поэтому я говорю: с его слов.
+Возьми себе: любой длинный счёт проси разобрать по строчкам. Ремонт, коммуналка, смета. Что задвоено? Что непонятно? О чём мне их спросить? Личные данные перед этим закрась.
+
+# Слайд 12. Долг
+Дженнифер Аллан, долг по кредиткам 23 тысячи долларов. Тридцать дней подряд она просила у ChatGPT одно задание в день: где сэкономить, что продать, что поискать.
+За месяц закрыла 12 тысяч. Самое смешное, что больше десяти тысяч лежало на забытом счёте. Деньги были у неё всё это время. Нейросеть просто заставила туда посмотреть. Когда ты последний раз заглядывала во все свои приложения?
+
+# Слайд 13. Мем: забытый счёт
+Тридцать дней экономии, чтобы найти деньги у себя же.
+
+# Слайд 14. Диагноз
+Лорен Бэннон лечили от артрита, а ей становилось хуже. ChatGPT предложил проверить щитовидную железу. Врач возражал, она настояла. На УЗИ нашли две опухоли, их прооперировали.
+Заголовок на экране громкий: «справился лучше врачей». Я бы сказала точнее. Нейросеть подсказала, что проверить. Рак нашли врачи, на УЗИ.
+Возьми себе: перед приёмом попроси составить список, что рассказать врачу и о чём спросить. А если болит сильно, закрывай ноутбук и звони в скорую.
+
+# Слайд 15. Семнадцать врачей
+Мальчик, хронические боли, семнадцать врачей за три года. Мама строчка за строчкой вписала в ChatGPT заключение МРТ и добавила, что сын не может сесть по-турецки. Нейросеть назвала редкий синдром. Мама пошла к нейрохирургу, он посмотрел снимки и подтвердил.
+Семнадцать человек смотрели каждый свою часть. А мелочь про «по-турецки» оказалась важной. Поэтому странные детали записывай, даже если кажется, что это ерунда.
+
+# Слайд 16. Итог
+Соберём всё вместе. Штраф, списание, рейс, травма, больница, долг. Посмотри на правую колонку: люди спорили с теми, кто сильнее и знает правила. И впервые пришли на разговор подготовленными.
+Только честно: почти всё это рассказывают сами герои. Про тех, у кого не вышло, газеты пишут реже. Поэтому сейчас будут и они.
+
+# Слайд 17. Что общего
+Что эти люди сделали одинаково? Дали нейросети документы: счёт, письмо, заключение. Спросили, что делать дальше. Главное проверили сами. И довели дело до живого человека: судьи, врача, оператора. Запомни четвёртый пункт, на нём сейчас всё посыплется.
+
+# Слайд 18. Мем: ссылку на закон
+С этой минуты у тебя такое же лицо. ИИ говорит: «Это точно». Ты говоришь: «Ссылку, пожалуйста».
+
+# Слайд 19. Соль
+Мужчина, 60 лет, решил убрать из еды соль. После разговора с ChatGPT заменил её бромидом натрия и ел три месяца. В больницу приехал уверенный, что его травит сосед. Три недели лечения.
+Переписку врачи не видели, про совет известно с его слов. Но они сами задали нейросети похожий вопрос, и бромид в ответе был. Без предупреждения об опасности. Видишь, чего не хватило? Живого человека в конце.
+
+# Слайд 20. Рейс
+Пара из Испании собралась в Пуэрто-Рико. Спросили ChatGPT, нужна ли виза. Нет. И это правда! А про электронное разрешение ESTA он не сказал, и в самолёт их не пустили.
+Вопрос был не тот. Спрашивай шире: какие документы мне нужны, чтобы меня посадили на рейс? И проверь ответ на сайте авиакомпании.
+
+# Слайд 21. Мем: самолёт улетел
+Технически он прав. Самолёт, правда, уже улетел.
+
+# Слайд 22. Четыре с половиной тысячи страниц
+Германия. Люди массово понесли в суды иски от нейросети. Один судья получил документ на 4 500 страниц. И в таких исках попадаются решения судов, которых не было, и законы, которых нет.
+Поэтому каждую ссылку на закон открывай и проверяй сама, пока её не проверил судья.
+
+# Слайд 23. Мем: судья
+Представь этого судью на странице три тысячи восемьсот двенадцать. Номер страницы я придумала. Судью, к сожалению, нет.
+
+# Слайд 24. Сорок пять процентов
+Европейские телеканалы проверили, как нейросети отвечают про новости. В 45 процентах ответов нашли серьёзную проблему, чаще всего с источниками. Речь только о новостях, рецепт борща сюда не входит. Вывод простой: проси ссылку и открывай её.
+
+# Слайд 25. Мем: охотники
+Так ChatGPT пересказывает новости. С душой, с жестами. Вопрос, кто из этих троих ты.
+
+# Слайд 26. Чужие переписки
+Летом 2025 года в Google нашли почти 4 500 переписок с ChatGPT. Люди делились ссылкой и сами ставили галочку, что чат можно находить в поиске. Функцию убрали. Но паспорт, номера карт, пароли и чужие тайны туда всё равно не пишем. Имена меняем.
+
+# Слайд 27. Мем: по секрету
+Секрет, который знаете только ты и ChatGPT, это уже не совсем секрет. И остался самый неприятный вопрос.
+
+# Слайд 28. Датчики на голове
+Тупеем ли мы от нейросетей? В MIT 54 человека писали эссе, пока приборы снимали активность мозга. У тех, кто писал сам, связи в мозге были самые сильные. У тех, кто просил ChatGPT, самые слабые.
+А вот у людей, которые сначала писали сами, а нейросеть подключили потом, связи оказались выше, чем у группы с ChatGPT. Исследование маленькое и предварительное, приговор выносить рано. Но порядок мне нравится: сначала ты, потом он.
+
+# Слайд 29. Два режима
+Я называю это так: эскалатор и тренажёр. «Подумай за меня» это эскалатор. Везёт, удобно, через полгода по обычной лестнице уже с одышкой. «Вот моя мысль, найди, где я не права» это тренажёр. Тоже помогает, но мышцы качаются твои.
+
+# Слайд 30. Мем: пропал интернет
+Проверка простая. Интернет пропал на десять минут, а тебе уже страшно? Поздравляю, это был эскалатор. Сейчас покажу, как с него сойти.
+
+# Слайд 31. Пять фраз
+Теперь обещанные пять фраз. Кто я. Что случилось. Что хочу получить. Чего не делать. И где ты можешь ошибаться. Сделай скриншот.
+Пятую почти никто не пишет, а она самая дорогая. Половина красивых выдумок сдувается на этом вопросе.
+
+# Слайд 32. Мем: он нашёл
+Только готовься. Спросишь, где ты не права, и он найдёт.
+
+# Слайд 33. На примере
+Смотри, как это работает. Обычно пишут: «Мне пришёл штраф, что делать?» И получают лекцию на три экрана.
+А теперь по фразам. Я водитель, Алматы. Штраф за автобусную полосу, объезжал заглохшую машину, есть видео. Хочу оспорить. Статьи не придумывай, дай ссылки на закон. Скажи, где не уверен и что проверить у юриста. Тот же стажёр, а работает уже на тебя.
+
+# Слайд 34. Мем: сделай красиво
+А это ИИ после запроса «сделай красиво». Только он не переспросит, он сам придумает.
+
+# Слайд 35. Кому что отдать
+Нейросети отдаём черновики, списки, сравнения и длинные бумаги. Себе оставляем решение, проверку, профессию и свой голос. А диагноз, суд и разговор с близкими остаются живым людям.
+Программы меняются каждый месяц. Этот каркас остаётся.
+
+# Слайд 36. Мем: три ключевых момента
+И извинения пиши своими словами. «Три ключевых момента» близкие узнают с первой строки.
+
+# Слайд 37. Лекция
+Если хочешь собрать такое под свою жизнь, 5 января, во вторник, я провожу лекцию «ИИ для жизни». В 14:00 по Алматы, в 12:00 по Москве. Разберём методологию и готовые запросы: здоровье, деньги, документы, поездки, дом, планы на год.
+Смотришь позже пятого? По той же ссылке под видео можно будет купить запись.
+
+# Слайд 38. Вопрос
+А у тебя что получилось с ИИ? Напиши в комментариях, где помог, а где соврал. Самые интересные случаи разберу в следующем видео. И перешли этот ролик тому, у кого на столе лежит непонятный счёт.</textarea>
+<script>{
+const $=i=>document.getElementById(i),roll=$('roll'),text=$('text'),KEY='sufler1';
+const base=$('base').value;let st={wpm:135,fs:Math.min(innerWidth,innerHeight)<600?40:60,mir:false,src:null,pos:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{st.pos=roll.scrollTop/Math.max(1,roll.scrollHeight);localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let marks=[],lines=[],run=false,pos=0,last=0,timer=0,lock=null;
+const mark=()=>innerHeight*.34;
+function render(){text.textContent='';$('jump').textContent='';marks=[];lines=[];
+ for(const l of (st.src??base).split('\n')){const v=l.trim();if(!v)continue;const h=v[0]==='#',e=document.createElement(h?'h2':'p');e.textContent=v.replace(/^#+\s*/,'');text.append(e);
+  if(h){const o=document.createElement('option');o.value=marks.length;o.textContent=e.textContent;$('jump').append(o);marks.push(e)}else lines.push([e,v.split(/\s+/).length])}
+ $('jump').style.visibility=marks.length?'visible':'hidden';look()}
+function look(){document.documentElement.style.setProperty('--fs',st.fs+'px');$('wpm').textContent=st.wpm+' сл/мин';$('size').textContent='Шрифт '+st.fs;$('mirror').setAttribute('aria-pressed',st.mir);$('stage').classList.toggle('mir',st.mir);info()}
+// скорость считается по строке, которая сейчас у стрелок: высота абзаца / время на его слова
+function speed(){const y=roll.scrollTop+mark();for(const [e,n] of lines)if(e.offsetTop+e.offsetHeight>y)return e.offsetTop>y+2?st.fs*1.6:e.offsetHeight/(n/st.wpm*60);return 0}
+function info(){const y=roll.scrollTop+mark();let w=0,k=0;for(const [e,n] of lines){const p=(e.offsetTop+e.offsetHeight-y)/e.offsetHeight;w+=n*Math.max(0,Math.min(1,p))}
+ marks.forEach((m,i)=>{if(m.offsetTop<=y+4)k=i});if(document.activeElement!==$('jump'))$('jump').value=k;
+ const s=Math.round(w/st.wpm*60+marks.filter(m=>m.offsetTop>y).length*1.2);$('left').textContent='Осталось '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let tick=0;
+function step(t){if(!run)return;const d=Math.min(.1,(t-last)/1000);last=t;if(Math.abs(roll.scrollTop-pos)>3)pos=roll.scrollTop;
+ const v=speed();if(!v){stop();return}pos+=v*d;roll.scrollTop=pos;if(++tick%15===0)info();requestAnimationFrame(step)}
+function stop(){run=false;$('app').classList.remove('go');clearInterval(timer);timer=0;$('count').style.display='none';$('play').textContent='Старт';info();save();lock?.release?.().catch(()=>{});lock=null}
+function start(){let n=3;$('app').classList.add('go');$('play').textContent='Пауза';$('count').style.display='grid';$('count').textContent=n;
+ navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!run&&!timer)l.release()}).catch(()=>{});
+ timer=setInterval(()=>{if(--n)return $('count').textContent=n;clearInterval(timer);timer=0;$('count').style.display='none';run=true;pos=roll.scrollTop;last=performance.now();requestAnimationFrame(step)},800)}
+const toggle=()=>run||timer?stop():start();
+const go=i=>{if(!marks[i])return;roll.scrollTop=pos=marks[i].offsetTop-mark();info();save()};
+const wpm=d=>{st.wpm=Math.max(60,Math.min(240,st.wpm+d));look();save()};
+const size=d=>{const r=roll.scrollTop/roll.scrollHeight;st.fs=Math.max(24,Math.min(120,st.fs+d));look();roll.scrollTop=pos=r*roll.scrollHeight;info();save()};
+$('play').onclick=toggle;roll.onclick=toggle;$('slower').onclick=()=>wpm(-5);$('faster').onclick=()=>wpm(5);
+$('smaller').onclick=()=>size(-4);$('bigger').onclick=()=>size(4);
+$('mirror').onclick=()=>{st.mir=!st.mir;look();save()};$('top').onclick=()=>{stop();roll.scrollTop=pos=0;info();save()};
+$('jump').onchange=e=>{go(+e.target.value);e.target.blur()};
+$('full').onclick=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+$('open').onclick=()=>{stop();$('src').value=st.src??base;$('edit').classList.add('on');$('src').focus()};
+const close=()=>{$('edit').classList.remove('on');$('play').focus()};
+$('cancel').onclick=close;$('orig').onclick=()=>{$('src').value=base};
+$('save').onclick=()=>{const v=$('src').value;st.src=!v.trim()||v===base?null:v;render();roll.scrollTop=pos=0;info();save();close()};
+roll.addEventListener('scroll',()=>{if(!run)info()},{passive:true});
+addEventListener('keydown',e=>{if($('edit').classList.contains('on')){if(e.key==='Escape')close();return}if(e.target.tagName==='SELECT')return;
+ const k={' ':toggle,ArrowUp:()=>wpm(5),ArrowDown:()=>wpm(-5),ArrowRight:()=>go(+$('jump').value+1),ArrowLeft:()=>go(+$('jump').value-1),Home:()=>$('top').click()}[e.key];
+ if(k){e.preventDefault();k()}});
+addEventListener('resize',()=>info());addEventListener('pagehide',save);
+render();const back=()=>{if(!run){roll.scrollTop=pos=(st.pos||0)*roll.scrollHeight;info()}};back();document.fonts?.ready.then(back);
+}</script></body></html>
