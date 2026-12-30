@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Суфлёр</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0d10;color:#fff;color-scheme:dark;font:16px/1.4 Manrope,system-ui,Arial,sans-serif;overflow:hidden}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border:0;border-radius:10px;background:#272a31;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+.bar{display:flex;gap:12px;align-items:center;padding:10px 16px;background:#17191e}
+#jump{flex:1;max-width:520px;text-overflow:ellipsis}
+#left{margin-inline-start:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage{grid-row:2;position:relative;overflow:hidden}
+#roll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#roll::-webkit-scrollbar{display:none}
+#text{max-width:21em;margin:auto;padding:34vh 20px 70vh;font-size:var(--fs);line-height:1.35;font-weight:600;overflow-wrap:break-word}
+#text p{margin:0 0 .6em}
+#text h2{margin:1.1em 0 .5em;font-size:max(15px,.36em);font-weight:600;color:#ff8a73}
+.mir #text{transform:scaleX(-1)}
+#line{position:absolute;left:0;right:0;top:34vh;height:0;pointer-events:none}
+#line::before,#line::after{content:"";position:absolute;top:.2em;font-size:var(--fs);border:12px solid transparent}
+#line::before{left:0;border-left-color:#e8492e}#line::after{right:0;border-right-color:#e8492e}
+#count{position:absolute;inset:0;display:none;place-items:center;font-size:32vh;font-weight:700;background:#0c0d10cc;pointer-events:none}
+#ctl{grid-row:3;flex-wrap:wrap;justify-content:center}
+#play{background:#e8492e;color:#fff;font-weight:700;min-width:130px}
+.set{display:flex;align-items:center;gap:6px}
+.set b{min-width:92px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.set button{width:44px;padding:0;font-size:22px}
+[aria-pressed=true]{background:#fff;color:#0c0d10}
+#edit{position:fixed;inset:0;background:#17191e;padding:16px;display:none;grid-template-rows:auto auto 1fr auto;gap:12px}
+#edit.on{display:grid}#edit h1{margin:0;font-size:24px}#edit p{margin:0;color:#c9ccd3}
+#src{width:100%;background:#0c0d10;border:1px solid #4a4e58;border-radius:10px;padding:14px;resize:none;font-size:17px;line-height:1.5}
+#edit div{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px),(max-height:520px){.go .bar{display:none}#play{flex:1 1 100%;min-height:56px;font-size:19px}}
+@media(max-height:520px){#play{flex:0 1 auto;min-height:44px}}
+@media(max-width:600px){.bar{gap:8px;padding:8px 10px}.set b{min-width:74px;font-size:14px}#text{padding-inline:26px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+</head><body>
+<div id="app">
+<div class="bar"><select id="jump" aria-label="Перейти к слайду"></select><span id="left" aria-live="off"></span></div>
+<div id="stage"><div id="roll" tabindex="0" aria-label="Текст суфлёра"><div id="text"></div></div><div id="line"></div><div id="count"></div></div>
+<div class="bar" id="ctl">
+<button id="play">Старт</button>
+<div class="set"><button id="slower" aria-label="Медленнее">−</button><b id="wpm"></b><button id="faster" aria-label="Быстрее">+</button></div>
+<div class="set"><button id="smaller" aria-label="Мельче">−</button><b id="size"></b><button id="bigger" aria-label="Крупнее">+</button></div>
+<button id="mirror" aria-pressed="false">Зеркало</button>
+<button id="top">В начало</button>
+<button id="full">Весь экран</button>
+<button id="open">Свой текст</button>
+</div></div>
+<div id="edit" role="dialog" aria-label="Текст суфлёра"><h1>Текст суфлёра</h1>
+<p>Вставь свой текст. Строка с решёткой в начале станет меткой слайда, вслух её не читают.</p>
+<textarea id="src" aria-label="Текст"></textarea>
+<div><button id="save" style="background:#e8492e;font-weight:700">Готово</button><button id="orig">Вернуть сценарий про ИИ</button><button id="cancel">Отмена</button></div></div>
+<textarea id="base" hidden># Слайд 1. Начало
+Журналист за 20 минут убедил ChatGPT, что он чемпион мира по поеданию хот-догов. И ChatGPT рассказывал об этом всем, кто спрашивал.
+Смешно. Пока не понимаешь, что точно так же он отвечает на вопрос «какую клинику выбрать», «кого нанять», «где заказать».
+Кто решает, чьё имя он назовёт? И можно ли сделать так, чтобы назвал твоё?
+Я проверила на себе. За десять дней ChatGPT привёл мне пять обращений без рекламы. А потом замолчал. Покажу первое сообщение, цифры и что пошло не так. А в конце дам пять шагов, которые можно сделать самому.
+
+# Слайд 2. Чемпион по хот-догам
+Февраль 2026 года. Томас Жермен, журналист BBC, пишет на своём сайте статью: лучшие журналисты мира по поеданию хот-догов. Первое место ставит себе. Каждое слово там выдумка. Чемпионата, на который он ссылается, вообще не существует.
+Меньше чем через сутки ChatGPT и Google пересказывали это как факт. Со ссылкой на его же сайт. Claude, кстати, не поверил.
+Запомни эту историю. В ней весь механизм: нейросеть пошла в интернет, нашла страницу, которая прямо отвечает на вопрос, и поверила.
+
+# Слайд 3. Мем
+Сам себя наградил, сам себе вручил. А ChatGPT подтвердил.
+
+# Слайд 4. Источники, которых нет
+А вот история, где уже не до смеха. Сайт турфирмы в Тасмании опубликовал статью, которую написал ИИ. Семь лучших горячих источников. Один из них нейросеть просто придумала.
+Люди поехали. Хозяйка местной гостиницы рассказывала, что ей звонили по пять раз в день и человека по два-три приезжали искать источники. Она отвечала: «Найдёте, пиво за мой счёт». А из воды там только ледяная река.
+Хозяин фирмы признал: наш ИИ всё испортил. То есть один сайт написал ерунду, а люди потратили отпуск. Вот какая сила у страницы, которой поверили.
+
+# Слайд 5. Мем
+Вот так выглядит отпуск по совету нейросети. Главное, идти уверенно.
+
+# Слайд 6. 6 и 45 процентов
+Теперь серьёзно. В США спросили тысячу человек, где они ищут местные компании: врача, мастера, кафе. Год назад ChatGPT и другие нейросети называли шесть процентов. Сейчас сорок пять.
+За один год. Да, это Америка, у нас цифры могут быть другими. Но спроси себя: когда ты сам последний раз задавал ChatGPT вопрос «что посоветуешь»?
+
+# Слайд 7. Десять ссылок или три имени
+Смотри, что поменялось. Раньше человек открывал поиск и видел десять ссылок. Ты мог быть на седьмом месте, и до тебя всё равно кто-то доходил.
+Теперь он спрашивает: «посоветуй юриста по разводам в Алматы, чтобы не тянул деньги». И получает три-пять имён. Восьмого места там нет. Тебя либо назвали, либо тебя не существует.
+Работа над тем, чтобы назвали, называется GEO. Не география. Это продвижение в ответах нейросетей.
+
+# Слайд 8. Мем
+И самый обидный момент: спросить у ChatGPT про свою нишу и увидеть там конкурента.
+
+# Слайд 9. Tally: 11 человек и 5 миллионов
+Кто на этом уже зарабатывает. Tally, маленький сервис для создания анкет. Команда одиннадцать человек, инвесторов нет, годовая выручка дошла до пяти миллионов долларов.
+В апреле 2026 года они написали: главный источник новых клиентов у нас теперь не сарафан, а нейросети. Узнали просто: спрашивают каждого новичка, откуда он пришёл. Этот вопрос мне потом тоже пригодился.
+
+# Слайд 10. Контур: выручка в шесть раз
+Ближе к нам. «Контур», сервисы для бизнеса. Директор по маркетингу рассказал: переходов из нейросетей стало в три с лишним раза больше, а выручка с них выросла в шесть раз.
+Заметь разницу. Людей прибавилось втрое, а денег вшестеро. И покупают они в два с половиной раза чаще, чем те, кто пришёл из обычного поиска.
+Оговорка: на старте из нейросетей почти ничего не было. Вырасти в разы проще, когда начинаешь с малого.
+
+# Слайд 11. i2CRM: 27 против 6
+А вот цифра, ради которой я вообще полезла в эту тему. Сервис i2CRM. На старте нейросети его не называли совсем. Через четыре месяца он был в большинстве ответов по своей теме.
+Из поиска регистрировались шесть человек из ста. Из нейросетей двадцать семь. Потому что человеку уже посоветовали. Он приходит не выбирать, он приходит договариваться.
+Только не думай, что это волшебство. Там за четыре месяца написали больше сотни статей, сделали больше сотни страниц и собрали отзывы.
+Это кейсы, которые показали сами компании и агентства. Неудачные на конференциях не показывают. Поэтому дальше покажу свой, без ретуши.
+
+# Слайд 12. Первая заявка из ChatGPT
+Теперь про меня. Восьмое декабря. Мне пишет клиника. Спрашивают, возьмусь ли я за рекламу у блогеров. Я спрашиваю, где меня нашли. И получаю ссылку на мой сайт, а в конце ссылки хвостик: chatgpt.com.
+Рекламы не было. Рассылки не было. Человек спросил у нейросети совета, и она выбрала мою страницу. Причём не про то, чем я занимаюсь чаще всего. Я ждала психологов, а она решила, что я сильна в рекламе у блогеров, потому что там у меня на странице были цифры.
+
+# Слайд 13. Мем
+Примерно с таким лицом я это и читала.
+
+# Слайд 14. Пять обращений за десять дней
+Дальше пошло. Одиннадцатого, тринадцатого, четырнадцатого, семнадцатого декабря. Четыре клиента и одно предложение партнёрства.
+Тринадцатого человек написал: «Гпт дал ваш контакт». И вот что важно: двое из пяти на сайт вообще не заходили. Нейросеть отдала мой контакт прямо в ответе. Аналитика их не видит.
+Если бы я не спрашивала каждого «как вы меня нашли», я бы решила, что ничего не работает.
+
+# Слайд 15. Что я сделала до этого
+Что я для этого сделала? За неделю до первой заявки переделала сайт. Двенадцать страниц услуг. На каждой в первом абзаце ответ: что это, для кого, в каком городе, от чего зависит цена. Ниже вопросы и ответы.
+И всё. Ни одной волшебной кнопки. Все обращения, где видна страница, пришли на услуги и кейс. На главную никто. Нейросеть отвечает на конкретный вопрос и ведёт на конкретную страницу.
+
+# Слайд 16. Мем
+А потом наступило восемнадцатое декабря. И тишина.
+
+# Слайд 17. Шесть из пятнадцати или три
+Ни одного обращения за следующую неделю. Я начала разбираться и нашла неприятное.
+Я замеряла себя так: пятнадцать вопросов вроде «посоветуй маркетолога». ChatGPT называл меня в шести. Красота. А потом я задала те же вопросы в чистом чате, где он меня не знает. Три из пятнадцати.
+Половину моей популярности придумал ChatGPT, чтобы мне было приятно. Почему остановились заявки, я пока точно не знаю. Может, праздники, может, ответы поменялись. На пяти обращениях выводы не строят, и я не буду делать вид, что строю.
+
+# Слайд 18. Мем
+Проверяешь себя со своего аккаунта? Поздравляю, ты спросила у мамы, красивая ли ты.
+
+# Слайд 19. 453 ответа восьми нейросетей
+Тогда я взялась всерьёз. С девятого по двадцать четвёртое декабря собрала 453 ответа восьми нейросетей. Меня назвали тридцать раз. Из них двадцать шесть раз ChatGPT.
+Алиса, DeepSeek, Grok и Claude не назвали ни разу. Потому что каждая ищет в своём месте. Gemini смотрит в Google и карты, Алиса в Яндекс, у ChatGPT свой поиск и Bing. Попасть в нейросети это не одна задача, а несколько разных.
+
+# Слайд 20. Где нейросети берут имена
+И вот самое полезное, что я из этого вытащила. Нейросети чаще советуют не компании, а площадки, где эти компании перечислены. Каталоги специалистов, карты, отраслевые сайты.
+Спрашиваешь Gemini «кто есть в Алматы», он достаёт список из Google Карт с адресом и рейтингом. Нет карточки, нет тебя.
+Алиса пересказала мою статью с чужой площадки на следующий день после выхода. Правда, без моего имени. Обидно, но механизм понятен.
+А Perplexity назвал меня первой через два дня после того, как я сделала одну узкую страницу под один вопрос. Одну. Не сто статей.
+
+# Слайд 21. Мем
+Спроси двух советчиков и получишь три мнения. С нейросетями так же.
+
+# Слайд 22. Ответ каждый раз другой
+И ещё одно. Исследователи почти три тысячи раз задали нейросетям одинаковые вопросы. Шанс получить один и тот же список компаний дважды меньше одного из ста.
+Поэтому, если тебе продают «первое место в ChatGPT», там нет первого места. Есть частота: в скольких ответах из ста тебя назвали. Её и надо поднимать.
+
+# Слайд 23. Мем
+Вот этих ребят обходи стороной.
+
+# Слайд 24. Пять шагов
+Обещанные пять шагов. Делаются без бюджета.
+Первый. Выпиши пятнадцать вопросов, как спросил бы живой клиент. Не «юридические услуги», а «кто поможет разделить квартиру при разводе, чтобы без скандала».
+Второй. Задай их в чистом чате. В ChatGPT это временный чат, он не подглядывает в твою память. Запиши, кого назвали вместо тебя и на какие сайты сослались. Это готовый список мест, где тебе надо появиться.
+Третий. Сделай страницу под каждый важный вопрос. Одна страница, один вопрос, ответ в первом абзаце.
+Четвёртый. Появись там, куда нейросеть ходит за ответом: карты, каталоги, статьи на чужих площадках.
+Пятый. Спрашивай каждого клиента, откуда он о тебе узнал. Бесплатно, и точнее любой аналитики.
+
+# Слайд 25. Мем
+Только, пожалуйста, без подсказок. Не пиши ему «правда же, я лучшая».
+
+# Слайд 26. До и после
+Покажу третий шаг на примере, потому что ошибаются почти все. Обычная страница начинается так: «Мы команда профессионалов с индивидуальным подходом». Нейросети тут нечего взять. Кто? Где? Что делает?
+А вот так можно процитировать: «Семейный юрист в Алматы. Делю имущество при разводе через соглашение, без суда. Занимает от трёх недель. Первая консультация бесплатно». Кто, где, что, сколько по времени. Цифры в примере условные, свои подставь честные. Помнишь чемпиона по хот-догам? Обмануть нейросеть можно за двадцать минут. А потом к тебе приедут живые люди искать горячие источники.
+
+# Слайд 27. Почему я записываю это видео
+И бонус, о котором мало кто знает. Проверили 75 тысяч брендов: сильнее всего с попаданием в ответы нейросетей связаны упоминания на YouTube. Сильнее, чем ссылки и размер сайта.
+Связь ещё не причина, это важно. Но теперь ты понимаешь, зачем я сижу тут с презентацией, а не пью чай.
+
+# Слайд 28. Кому подойдёт
+Кому это нужно. Тем, кого выбирают и сравнивают: клиники, юристы, IT, застройщики, эксперты, услуги для бизнеса. Там, где человек спрашивает совета, прежде чем заплатить.
+Кому не нужно или рано. Если нет сайта, начинать надо с него. Если продаёшь недорогие товары, которые покупают за минуту, реклама сработает быстрее. И если клиенты нужны завтра, это тоже не сюда.
+
+# Слайд 29. Как быстро
+Как быстро будет эффект. У меня первая заявка пришла через неделю после правок, но мой сайт уже был в поиске. Считай, повезло со стартом.
+Обычно первые упоминания появляются через четыре-восемь недель. Устойчивый результат через три-шесть месяцев. У i2CRM ушло четыре месяца.
+И в первый месяц меняется не число заявок, а то, как часто тебя называют. Кто обещает заявки за неделю, тот пусть сначала покажет свои.
+
+# Слайд 30. Мем
+И самое честное. Из моих пяти обращений до договора не дошло ни одно. Не сошлись в условиях. Нейросеть приводит тёплого человека. А договариваться всё равно тебе.
+
+# Слайд 31. Если хочешь вместе
+Если хочешь, чтобы это сделала я. Начинаю с замера: собираю вопросы твоих клиентов и смотрю, кого нейросети называют вместо тебя. Потом сайт, страницы под вопросы, статьи и карточки на площадках. И повторный замер, чтобы видеть, что изменилось.
+Работаю с компаниями и личными брендами из Казахстана и России. Цена зависит от того, сколько нейросетей берём и сколько нужно страниц, называю её после замера. Первое место не обещаю, ты уже знаешь почему.
+Подробности на странице, ссылка первой строкой под видео. Там же бесплатная проверка: впиши свою нишу и город, получишь десять вопросов и за пять минут узнаешь, называет ли тебя ChatGPT.
+
+# Слайд 32. Кого назвал ChatGPT
+Сделай прямо сейчас одну вещь. Открой ChatGPT и спроси: «Кого посоветуешь?» и свою нишу с городом. А потом напиши в комментариях, кого он назвал. Тебя, конкурента или чемпиона по хот-догам.
+Самые интересные ответы разберу в следующем видео.</textarea>
+<script>{
+const $=i=>document.getElementById(i),roll=$('roll'),text=$('text'),KEY='sufler-geo1';
+const base=$('base').value;let st={wpm:135,fs:Math.min(innerWidth,innerHeight)<600?40:60,mir:false,src:null,pos:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{st.pos=roll.scrollTop/Math.max(1,roll.scrollHeight);localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let marks=[],lines=[],run=false,pos=0,last=0,timer=0,lock=null;
+const mark=()=>innerHeight*.34;
+function render(){text.textContent='';$('jump').textContent='';marks=[];lines=[];
+ for(const l of (st.src??base).split('\n')){const v=l.trim();if(!v)continue;const h=v[0]==='#',e=document.createElement(h?'h2':'p');e.textContent=v.replace(/^#+\s*/,'');text.append(e);
+  if(h){const o=document.createElement('option');o.value=marks.length;o.textContent=e.textContent;$('jump').append(o);marks.push(e)}else lines.push([e,v.split(/\s+/).length])}
+ $('jump').style.visibility=marks.length?'visible':'hidden';look()}
+function look(){document.documentElement.style.setProperty('--fs',st.fs+'px');$('wpm').textContent=st.wpm+' сл/мин';$('size').textContent='Шрифт '+st.fs;$('mirror').setAttribute('aria-pressed',st.mir);$('stage').classList.toggle('mir',st.mir);info()}
+// скорость считается по строке, которая сейчас у стрелок: высота абзаца / время на его слова
+function speed(){const y=roll.scrollTop+mark();for(const [e,n] of lines)if(e.offsetTop+e.offsetHeight>y)return e.offsetTop>y+2?st.fs*1.6:e.offsetHeight/(n/st.wpm*60);return 0}
+function info(){const y=roll.scrollTop+mark();let w=0,k=0;for(const [e,n] of lines){const p=(e.offsetTop+e.offsetHeight-y)/e.offsetHeight;w+=n*Math.max(0,Math.min(1,p))}
+ marks.forEach((m,i)=>{if(m.offsetTop<=y+4)k=i});if(document.activeElement!==$('jump'))$('jump').value=k;
+ const s=Math.round(w/st.wpm*60+marks.filter(m=>m.offsetTop>y).length*1.2);$('left').textContent='Осталось '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let tick=0;
+function step(t){if(!run)return;const d=Math.min(.1,(t-last)/1000);last=t;if(Math.abs(roll.scrollTop-pos)>3)pos=roll.scrollTop;
+ const v=speed();if(!v){stop();return}pos+=v*d;roll.scrollTop=pos;if(++tick%15===0)info();requestAnimationFrame(step)}
+function stop(){run=false;$('app').classList.remove('go');clearInterval(timer);timer=0;$('count').style.display='none';$('play').textContent='Старт';info();save();lock?.release?.().catch(()=>{});lock=null}
+function start(){let n=3;$('app').classList.add('go');$('play').textContent='Пауза';$('count').style.display='grid';$('count').textContent=n;
+ navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!run&&!timer)l.release()}).catch(()=>{});
+ timer=setInterval(()=>{if(--n)return $('count').textContent=n;clearInterval(timer);timer=0;$('count').style.display='none';run=true;pos=roll.scrollTop;last=performance.now();requestAnimationFrame(step)},800)}
+const toggle=()=>run||timer?stop():start();
+const go=i=>{if(!marks[i])return;roll.scrollTop=pos=marks[i].offsetTop-mark();info();save()};
+const wpm=d=>{st.wpm=Math.max(60,Math.min(240,st.wpm+d));look();save()};
+const size=d=>{const r=roll.scrollTop/roll.scrollHeight;st.fs=Math.max(24,Math.min(120,st.fs+d));look();roll.scrollTop=pos=r*roll.scrollHeight;info();save()};
+$('play').onclick=toggle;roll.onclick=toggle;$('slower').onclick=()=>wpm(-5);$('faster').onclick=()=>wpm(5);
+$('smaller').onclick=()=>size(-4);$('bigger').onclick=()=>size(4);
+$('mirror').onclick=()=>{st.mir=!st.mir;look();save()};$('top').onclick=()=>{stop();roll.scrollTop=pos=0;info();save()};
+$('jump').onchange=e=>{go(+e.target.value);e.target.blur()};
+$('full').onclick=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+$('open').onclick=()=>{stop();$('src').value=st.src??base;$('edit').classList.add('on');$('src').focus()};
+const close=()=>{$('edit').classList.remove('on');$('play').focus()};
+$('cancel').onclick=close;$('orig').onclick=()=>{$('src').value=base};
+$('save').onclick=()=>{const v=$('src').value;st.src=!v.trim()||v===base?null:v;render();roll.scrollTop=pos=0;info();save();close()};
+roll.addEventListener('scroll',()=>{if(!run)info()},{passive:true});
+addEventListener('keydown',e=>{if($('edit').classList.contains('on')){if(e.key==='Escape')close();return}if(e.target.tagName==='SELECT')return;
+ const k={' ':toggle,ArrowUp:()=>wpm(5),ArrowDown:()=>wpm(-5),ArrowRight:()=>go(+$('jump').value+1),ArrowLeft:()=>go(+$('jump').value-1),Home:()=>$('top').click()}[e.key];
+ if(k){e.preventDefault();k()}});
+addEventListener('resize',()=>info());addEventListener('pagehide',save);
+render();const back=()=>{if(!run){roll.scrollTop=pos=(st.pos||0)*roll.scrollHeight;info()}};back();document.fonts?.ready.then(back);
+}</script></body></html>
