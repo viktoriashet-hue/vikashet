@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Суфлёр</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0d10;color:#fff;color-scheme:dark;font:16px/1.4 Manrope,system-ui,Arial,sans-serif;overflow:hidden}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border:0;border-radius:10px;background:#272a31;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+.bar{display:flex;gap:12px;align-items:center;padding:10px 16px;background:#17191e}
+#jump{flex:1;max-width:520px;text-overflow:ellipsis}
+#left{margin-inline-start:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage{grid-row:2;position:relative;overflow:hidden}
+#roll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#roll::-webkit-scrollbar{display:none}
+#text{max-width:21em;margin:auto;padding:34vh 20px 70vh;font-size:var(--fs);line-height:1.35;font-weight:600;overflow-wrap:break-word}
+#text p{margin:0 0 .6em}
+#text h2{margin:1.1em 0 .5em;font-size:max(15px,.36em);font-weight:600;color:#ff8a73}
+.mir #text{transform:scaleX(-1)}
+#line{position:absolute;left:0;right:0;top:34vh;height:0;pointer-events:none}
+#line::before,#line::after{content:"";position:absolute;top:.2em;font-size:var(--fs);border:12px solid transparent}
+#line::before{left:0;border-left-color:#e8492e}#line::after{right:0;border-right-color:#e8492e}
+#count{position:absolute;inset:0;display:none;place-items:center;font-size:32vh;font-weight:700;background:#0c0d10cc;pointer-events:none}
+#ctl{grid-row:3;flex-wrap:wrap;justify-content:center}
+#play{background:#e8492e;color:#fff;font-weight:700;min-width:130px}
+.set{display:flex;align-items:center;gap:6px}
+.set b{min-width:92px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.set button{width:44px;padding:0;font-size:22px}
+[aria-pressed=true]{background:#fff;color:#0c0d10}
+#edit{position:fixed;inset:0;background:#17191e;padding:16px;display:none;grid-template-rows:auto auto 1fr auto;gap:12px}
+#edit.on{display:grid}#edit h1{margin:0;font-size:24px}#edit p{margin:0;color:#c9ccd3}
+#src{width:100%;background:#0c0d10;border:1px solid #4a4e58;border-radius:10px;padding:14px;resize:none;font-size:17px;line-height:1.5}
+#edit div{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px),(max-height:520px){.go .bar{display:none}#play{flex:1 1 100%;min-height:56px;font-size:19px}}
+@media(max-height:520px){#play{flex:0 1 auto;min-height:44px}}
+@media(max-width:600px){.bar{gap:8px;padding:8px 10px}.set b{min-width:74px;font-size:14px}#text{padding-inline:26px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+</head><body>
+<div id="app">
+<div class="bar"><select id="jump" aria-label="Перейти к слайду"></select><span id="left" aria-live="off"></span></div>
+<div id="stage"><div id="roll" tabindex="0" aria-label="Текст суфлёра"><div id="text"></div></div><div id="line"></div><div id="count"></div></div>
+<div class="bar" id="ctl">
+<button id="play">Старт</button>
+<div class="set"><button id="slower" aria-label="Медленнее">−</button><b id="wpm"></b><button id="faster" aria-label="Быстрее">+</button></div>
+<div class="set"><button id="smaller" aria-label="Мельче">−</button><b id="size"></b><button id="bigger" aria-label="Крупнее">+</button></div>
+<button id="mirror" aria-pressed="false">Зеркало</button>
+<button id="top">В начало</button>
+<button id="full">Весь экран</button>
+<button id="open">Свой текст</button>
+</div></div>
+<div id="edit" role="dialog" aria-label="Текст суфлёра"><h1>Текст суфлёра</h1>
+<p>Вставь свой текст. Строка с решёткой в начале станет меткой слайда, вслух её не читают.</p>
+<textarea id="src" aria-label="Текст"></textarea>
+<div><button id="save" style="background:#e8492e;font-weight:700">Готово</button><button id="orig">Вернуть исходный текст</button><button id="cancel">Отмена</button></div></div>
+<textarea id="base" hidden># Слайд 1. Начало
+Тридцать шесть резюме на одно место. Это маркетинг в России, ноябрь 2026-го. Почти восемнадцать на одно место в бухгалтерии.
+Ты сейчас не работу ищешь. Ты в финал «Голоса» проходишь.
+А в декабре Всемирный экономический форум выпустил доклад, кого будут нанимать до 2032 года. Триста сорок пять страниц, полторы тысячи работодателей, пятьдесят пять стран. Я разобрала главное за тебя.
+Там есть профессии, которые растут и при этом платят копейки. Есть те, что умирают, а на них до сих пор продают курсы. И есть одна ловушка, в которую бегут почти все. Про неё в середине. Поехали.
+
+# Слайд 2. Мем
+Кастинг на должность «маркетолог, умеющий всё». Оплата обсуждается.
+
+# Слайд 3. Сколько людей на твоё место
+Считается просто: сколько резюме на одну вакансию. Всё, что выше двенадцати, сервис hh называет крайне высокой конкуренцией.
+Маркетинг тридцать шесть с половиной. Айти почти тридцать три. Бухгалтерия восемнадцать. Офис шестнадцать.
+А теперь вниз. Продажи восемь. Стройка шесть. Рабочие пять. Магазины два с половиной.
+В Казахстане мягче: в маркетинге тринадцать, в бухгалтерии девять. Но год назад было меньше, и резюме становится всё больше.
+Я сама маркетолог. Так что смеюсь я сейчас изнутри очереди.
+
+# Слайд 4. Кого вычёркивают
+Теперь доклад. Кто теряет место быстрее всех.
+Почта, минус тридцать процентов. Ввод данных, минус двадцать шесть. Учёт на складе, минус двадцать пять.
+Расчётчики и счетоводы, минус двадцать один. Бухгалтеры и аудиторы, минус десять. По Казахстану работодатели ждут для бухгалтеров минус семнадцать.
+А вот теперь держись. Веб-разработчики, минус двадцать два. Тестировщики, минус шестнадцать. Графические дизайнеры, минус одиннадцать.
+Помнишь рекламу «войди в айти за три месяца»? Войти-то ты вошёл. Там выключают свет.
+Честности ради: те, кто умеет собрать сервис целиком, растут, плюс тридцать два. Уходит тот, кто клепал лендинги.
+
+# Слайд 5. Мем
+Выпускник курса «Веб-разработчик с нуля». Сертификат в рамочке.
+
+# Слайд 6. Самая честная строчка
+И моя любимая строчка. Рекрутеры. Минус десять процентов.
+То есть человек, который тебе не перезвонил, тоже в списке.
+Это не злорадство. Ну, немного.
+
+# Слайд 7. ИИ виноват?
+Кто виноват? Ты сейчас скажешь: нейросети.
+В докладе две цифры. До 2032 года ИИ уберёт примерно восемнадцать миллионов мест. И создаст девятнадцать.
+Выходит почти ноль. ИИ не отнимает работу у человечества. Он отнимает её у конкретной Марины из бухгалтерии и отдаёт конкретному Тимуру, который настраивает, чтобы Марина была не нужна.
+Вопрос только в том, кем ты будешь в этой истории.
+
+# Слайд 8. Профессии будущего. Сюрприз
+Кого же добавят больше всего? Угадай. Космос? Роботы? Блогеры?
+Первое место: работники сельского хозяйства. Плюс двенадцать миллионов.
+Второе: строители, плюс десять. Дальше медсёстры и садовники, плюс восемь. Потом официанты, плюс семь.
+Ты двадцать лет учился, чтобы не работать руками. А будущее пришло, посмотрело на твой диплом и спросило: копать умеешь?
+
+# Слайд 9. Мем
+Презентация «Профессии будущего». Слайд первый.
+
+# Слайд 10. Ловушка
+И вот ловушка, которую я обещала. Люди слышат «спрос растёт» и бегут учиться. А спрос и деньги это две разные очереди.
+Медсёстры: в докладе плюс тридцать три процента, не хватает везде. Средняя зарплата медсестры в Казахстане двести шестьдесят пять тысяч тенге. Это до вычетов. Врач, который учился лет десять, четыреста девяносто одна.
+А инженер семьсот две тысячи. Технолог шестьсот семнадцать. Энергетик шестьсот пятнадцать.
+Нужен всем и хорошо зарабатывает: это разные люди. Поэтому, когда тебе продают «самую востребованную профессию», спроси: востребованную кем и за сколько?
+
+# Слайд 11. Кто растёт и зарабатывает
+Где сошлось и то, и другое? Смотрим, кто растёт быстрее всех в процентах.
+Управление безопасностью, плюс сорок четыре. Автоматизация процессов, плюс сорок три. Машинное обучение, плюс тридцать восемь. Защита информации, плюс тридцать четыре.
+Заметь вторую строчку. Автоматизация процессов. Это не про гениального программиста. Это про человека, который смотрит, как в компании мучаются, и делает так, чтобы не мучились.
+И тут бухгалтер с десятью годами стажа вдруг интереснее выпускника. Он знает, где именно болит.
+
+# Слайд 12. Куда ты обычно бежишь
+Но сначала про глупости. Куда бежит человек, которого сократили? К соседям. Бухгалтер в кадры, дизайнер в вёрстку, секретарь в колл-центр.
+В докладе впервые посчитали эти маршруты. Сорок четыре процента профессий, самых похожих на умирающую, тоже умирают.
+Это как пересесть с «Титаника» на соседний «Титаник». Каюта новая, айсберг тот же.
+А у кассиров вообще нет похожей профессии, которая растёт. Ни одной.
+Шесть хороших переходов из десяти требуют сменить область целиком. Страшно. Зато теперь ты знаешь, почему «по соседству» не сработало.
+
+# Слайд 13. Мем
+Переквалификация из бухгалтера в секретари.
+
+# Слайд 14. Диплом больше не козырь
+Теперь обидное. Сядь.
+В 2023 году диплом был важен для сорока пяти работодателей из ста. Сейчас для двадцати трёх.
+Зато шестьдесят четыре из ста говорят: смотреть будем на опыт. На то, что ты уже сделал руками.
+Поэтому второе высшее за пять лет сомнительная идея. А три сделанных проекта за три месяца хорошая. Один для знакомого, один за небольшие деньги, один для себя. И тебе есть что показать, кроме корочки.
+
+# Слайд 15. Бухгалтер, тебе сюда
+Давай по людям. Если ты бухгалтер, не хорони себя. Прогноз по Казахстану говорит: до 2035 года понадобится больше сорока семи тысяч бухгалтеров.
+Доклад пишет «минус», прогноз пишет «нужны». Оба правы. Уходит тот, кто переносит цифры из таблицы в таблицу. Остаётся тот, кто отвечает, почему они не сходятся.
+Дальше мой вывод, не доклада. Иди в сторону финансового анализа, контроля, комплаенса или автоматизации учёта. У комплаенс-менеджеров в Казахстане обычно предлагают около пятисот семидесяти пяти тысяч тенге.
+Учиться не пять лет. Ты половину уже знаешь.
+
+# Слайд 16. Маркетолог, и тебе
+Маркетолог, иди сюда, мы с тобой в одной лодке. В ней тридцать шесть человек.
+В докладе цифровой маркетинг и пиар стоят в верхней половине списка, обычный маркетолог в нижней. То есть умирает не профессия. Умирает человек, который «пишет посты и ведёт соцсети».
+Я для себя решила так: не соревноваться с нейросетью, кто быстрее напишет пост. Она быстрее. Я собираю из неё сотрудников и отвечаю за то, пришли ли клиенты.
+Человек, который принёс заявки, в очереди не стоит. Его ищут.
+
+# Слайд 17. Если надоел офис
+А если тебя тошнит от офиса? В Подмосковье сварщикам предлагали больше двухсот тридцати тысяч рублей. По России весной в рабочих профессиях в среднем платили сто тысяч, а в офисе семьдесят четыре.
+Каждый третий офисный в опросе сказал, что готов уйти в рабочие. Сказал. И пошёл за капучино.
+И правильно засомневался. Большие деньги там у человека с разрядом и руками, а не у того, кто прошёл курс за выходные. Закладывай честный год на то, чтобы стать нормальным электриком. Зато электрика нейросеть пока не заменит: розетку промптом не починишь.
+
+# Слайд 18. Мем
+Бывший начальник отдела. Счастлив. Просит не беспокоить совещаниями.
+
+# Слайд 19. Одно умение для всех
+Есть одно умение, которое работает в любой из этих историй. В докладе оно на первом месте: грамотность в ИИ. Не программировать. Уметь поставить задачу и проверить ответ.
+И смешная деталь: семь из десяти главных навыков там вообще не про технику. Мыслить, договариваться, не разваливаться, когда всё меняется.
+То есть будущее за теми, кто умеет говорить с машиной и не хамить людям. Ты удивишься, как мало таких.
+
+# Слайд 20. Три вопроса до оплаты курса
+Теперь главное, ради чего ты сидел. Три вопроса, прежде чем отдать деньги за любой курс.
+Первый: сколько людей на место? Открой hh и посмотри свою сферу. Больше двенадцати, думай дважды.
+Второй: сколько платят? Не «до пятисот тысяч» в рекламе курса. Открой двадцать живых вакансий, выпиши цифры, возьми середину.
+Третий: когда это вернётся? Больше половины работодателей говорят, что обучение окупается не раньше чем через полгода. Это у них, с бухгалтерией и планом. У тебя подушка на полгода есть?
+Три ответа, сорок минут, ноль тенге. И половина курсов отпадёт сама.
+
+# Слайд 21. Честно про доклад
+И чтобы ты потом не писал «обещала». Это прогноз. Спросили крупные компании, чего они ждут. Прогнозы сбываются не целиком, это нормально.
+Там честно написано и плохое: из ста человек шестидесяти четырём надо доучиться. Четырнадцати никто это не оплатит. Каждый седьмой.
+Не жди, что тебя переучит начальник. Начальник сам в списке.
+
+# Слайд 22. Мем
+Отдел кадров сообщает: вы нам очень дороги.
+
+# Слайд 23. Твой ход
+Итог. Не беги к соседям. Не покупай корочку. Возьми то, что уже знаешь, и прибавь к нему автоматизацию или ремесло.
+А теперь напиши в комментариях свою профессию одним словом. Посмотрю, сколько человек стоит на твоё место, и отвечу.
+И скажи честно, кем ты хотел стать в детстве. Вдруг садовником. Тогда поздравляю, плюс восемь миллионов мест. Ты всё это время был прав.</textarea>
+<script>{
+const $=i=>document.getElementById(i),roll=$('roll'),text=$('text'),KEY='sufler-professii-1';
+const base=$('base').value;let st={wpm:135,fs:Math.min(innerWidth,innerHeight)<600?40:60,mir:false,src:null,pos:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{st.pos=roll.scrollTop/Math.max(1,roll.scrollHeight);localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let marks=[],lines=[],run=false,pos=0,last=0,timer=0,lock=null;
+const mark=()=>innerHeight*.34;
+function render(){text.textContent='';$('jump').textContent='';marks=[];lines=[];
+ for(const l of (st.src??base).split('\n')){const v=l.trim();if(!v)continue;const h=v[0]==='#',e=document.createElement(h?'h2':'p');e.textContent=v.replace(/^#+\s*/,'');text.append(e);
+  if(h){const o=document.createElement('option');o.value=marks.length;o.textContent=e.textContent;$('jump').append(o);marks.push(e)}else lines.push([e,v.split(/\s+/).length])}
+ $('jump').style.visibility=marks.length?'visible':'hidden';look()}
+function look(){document.documentElement.style.setProperty('--fs',st.fs+'px');$('wpm').textContent=st.wpm+' сл/мин';$('size').textContent='Шрифт '+st.fs;$('mirror').setAttribute('aria-pressed',st.mir);$('stage').classList.toggle('mir',st.mir);info()}
+// скорость считается по строке, которая сейчас у стрелок: высота абзаца / время на его слова
+function speed(){const y=roll.scrollTop+mark();for(const [e,n] of lines)if(e.offsetTop+e.offsetHeight>y)return e.offsetTop>y+2?st.fs*1.6:e.offsetHeight/(n/st.wpm*60);return 0}
+function info(){const y=roll.scrollTop+mark();let w=0,k=0;for(const [e,n] of lines){const p=(e.offsetTop+e.offsetHeight-y)/e.offsetHeight;w+=n*Math.max(0,Math.min(1,p))}
+ marks.forEach((m,i)=>{if(m.offsetTop<=y+4)k=i});if(document.activeElement!==$('jump'))$('jump').value=k;
+ const s=Math.round(w/st.wpm*60+marks.filter(m=>m.offsetTop>y).length*1.2);$('left').textContent='Осталось '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let tick=0;
+function step(t){if(!run)return;const d=Math.min(.1,(t-last)/1000);last=t;if(Math.abs(roll.scrollTop-pos)>3)pos=roll.scrollTop;
+ const v=speed();if(!v){stop();return}pos+=v*d;roll.scrollTop=pos;if(++tick%15===0)info();requestAnimationFrame(step)}
+function stop(){run=false;$('app').classList.remove('go');clearInterval(timer);timer=0;$('count').style.display='none';$('play').textContent='Старт';info();save();lock?.release?.().catch(()=>{});lock=null}
+function start(){let n=3;$('app').classList.add('go');$('play').textContent='Пауза';$('count').style.display='grid';$('count').textContent=n;
+ navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!run&&!timer)l.release()}).catch(()=>{});
+ timer=setInterval(()=>{if(--n)return $('count').textContent=n;clearInterval(timer);timer=0;$('count').style.display='none';run=true;pos=roll.scrollTop;last=performance.now();requestAnimationFrame(step)},800)}
+const toggle=()=>run||timer?stop():start();
+const go=i=>{if(!marks[i])return;roll.scrollTop=pos=marks[i].offsetTop-mark();info();save()};
+const wpm=d=>{st.wpm=Math.max(60,Math.min(240,st.wpm+d));look();save()};
+const size=d=>{const r=roll.scrollTop/roll.scrollHeight;st.fs=Math.max(24,Math.min(120,st.fs+d));look();roll.scrollTop=pos=r*roll.scrollHeight;info();save()};
+$('play').onclick=toggle;roll.onclick=toggle;$('slower').onclick=()=>wpm(-5);$('faster').onclick=()=>wpm(5);
+$('smaller').onclick=()=>size(-4);$('bigger').onclick=()=>size(4);
+$('mirror').onclick=()=>{st.mir=!st.mir;look();save()};$('top').onclick=()=>{stop();roll.scrollTop=pos=0;info();save()};
+$('jump').onchange=e=>{go(+e.target.value);e.target.blur()};
+$('full').onclick=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+$('open').onclick=()=>{stop();$('src').value=st.src??base;$('edit').classList.add('on');$('src').focus()};
+const close=()=>{$('edit').classList.remove('on');$('play').focus()};
+$('cancel').onclick=close;$('orig').onclick=()=>{$('src').value=base};
+$('save').onclick=()=>{const v=$('src').value;st.src=!v.trim()||v===base?null:v;render();roll.scrollTop=pos=0;info();save();close()};
+roll.addEventListener('scroll',()=>{if(!run)info()},{passive:true});
+addEventListener('keydown',e=>{if($('edit').classList.contains('on')){if(e.key==='Escape')close();return}if(e.target.tagName==='SELECT')return;
+ const k={' ':toggle,ArrowUp:()=>wpm(5),ArrowDown:()=>wpm(-5),ArrowRight:()=>go(+$('jump').value+1),ArrowLeft:()=>go(+$('jump').value-1),Home:()=>$('top').click()}[e.key];
+ if(k){e.preventDefault();k()}});
+addEventListener('resize',()=>info());addEventListener('pagehide',save);
+render();const back=()=>{if(!run){roll.scrollTop=pos=(st.pos||0)*roll.scrollHeight;info()}};back();document.fonts?.ready.then(back);
+}</script></body></html>

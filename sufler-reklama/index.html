@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Суфлёр</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0c0d10;color:#fff;color-scheme:dark;font:16px/1.4 Manrope,system-ui,Arial,sans-serif;overflow:hidden}
+button,select,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border:0;border-radius:10px;background:#272a31;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+.bar{display:flex;gap:12px;align-items:center;padding:10px 16px;background:#17191e}
+#jump{flex:1;max-width:520px;text-overflow:ellipsis}
+#left{margin-inline-start:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage{grid-row:2;position:relative;overflow:hidden}
+#roll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;cursor:pointer}
+#roll::-webkit-scrollbar{display:none}
+#text{max-width:21em;margin:auto;padding:34vh 20px 70vh;font-size:var(--fs);line-height:1.35;font-weight:600;overflow-wrap:break-word}
+#text p{margin:0 0 .6em}
+#text h2{margin:1.1em 0 .5em;font-size:max(15px,.36em);font-weight:600;color:#ff8a73}
+.mir #text{transform:scaleX(-1)}
+#line{position:absolute;left:0;right:0;top:34vh;height:0;pointer-events:none}
+#line::before,#line::after{content:"";position:absolute;top:.2em;font-size:var(--fs);border:12px solid transparent}
+#line::before{left:0;border-left-color:#e8492e}#line::after{right:0;border-right-color:#e8492e}
+#count{position:absolute;inset:0;display:none;place-items:center;font-size:32vh;font-weight:700;background:#0c0d10cc;pointer-events:none}
+#ctl{grid-row:3;flex-wrap:wrap;justify-content:center}
+#play{background:#e8492e;color:#fff;font-weight:700;min-width:130px}
+.set{display:flex;align-items:center;gap:6px}
+.set b{min-width:92px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.set button{width:44px;padding:0;font-size:22px}
+[aria-pressed=true]{background:#fff;color:#0c0d10}
+#edit{position:fixed;inset:0;background:#17191e;padding:16px;display:none;grid-template-rows:auto auto 1fr auto;gap:12px}
+#edit.on{display:grid}#edit h1{margin:0;font-size:24px}#edit p{margin:0;color:#c9ccd3}
+#src{width:100%;background:#0c0d10;border:1px solid #4a4e58;border-radius:10px;padding:14px;resize:none;font-size:17px;line-height:1.5}
+#edit div{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:900px),(max-height:520px){.go .bar{display:none}#play{flex:1 1 100%;min-height:56px;font-size:19px}}
+@media(max-height:520px){#play{flex:0 1 auto;min-height:44px}}
+@media(max-width:600px){.bar{gap:8px;padding:8px 10px}.set b{min-width:74px;font-size:14px}#text{padding-inline:26px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+</head><body>
+<div id="app">
+<div class="bar"><select id="jump" aria-label="Перейти к слайду"></select><span id="left" aria-live="off"></span></div>
+<div id="stage"><div id="roll" tabindex="0" aria-label="Текст суфлёра"><div id="text"></div></div><div id="line"></div><div id="count"></div></div>
+<div class="bar" id="ctl">
+<button id="play">Старт</button>
+<div class="set"><button id="slower" aria-label="Медленнее">−</button><b id="wpm"></b><button id="faster" aria-label="Быстрее">+</button></div>
+<div class="set"><button id="smaller" aria-label="Мельче">−</button><b id="size"></b><button id="bigger" aria-label="Крупнее">+</button></div>
+<button id="mirror" aria-pressed="false">Зеркало</button>
+<button id="top">В начало</button>
+<button id="full">Весь экран</button>
+<button id="open">Свой текст</button>
+</div></div>
+<div id="edit" role="dialog" aria-label="Текст суфлёра"><h1>Текст суфлёра</h1>
+<p>Вставь свой текст. Строка с решёткой в начале станет меткой слайда, вслух её не читают.</p>
+<textarea id="src" aria-label="Текст"></textarea>
+<div><button id="save" style="background:#e8492e;font-weight:700">Готово</button><button id="orig">Вернуть исходный текст</button><button id="cancel">Отмена</button></div></div>
+<textarea id="base" hidden># Слайд 1. Начало
+Сегодня первое января, и с сегодняшнего дня за рекламу в Ютубе и Телеграме в России штрафуют.
+Открываю новости. РИА Новости: компаниям до трёх миллионов. Открываю «Российскую газету», тот же день, та же ФАС: до пятисот тысяч.
+Разница в шесть раз. В один день. У двух государственных изданий.
+Кому верить? Я пошла читать закон. Сейчас покажу, какую цифру ты будешь платить, что на самом деле запретили и что осталось. А в конце список из семи действий, с которых стоит начать сегодня.
+
+# Слайд 2. Мем
+Примерно так страна встретила Новый год.
+
+# Слайд 3. Три миллиона или пятьсот тысяч
+Разбираем. В кодексе одна статья, 14.3, и в ней много частей.
+Часть первая, обычная: нарушил закон о рекламе. Гражданин платит две, две с половиной тысячи. ИП и директор от четырёх до двадцати тысяч. Компания от ста до пятисот.
+А три миллиона живут в частях семь и девять. Это про иностранные компании, которым отдельным решением запретили рекламу.
+Юристы по Телеграму и Ютубу называют первую часть. То есть до пятисот тысяч.
+Но не расслабляйся: платят оба. И заказчик, и блогер. И за каждое нарушение отдельно.
+
+# Слайд 4. Закон, который был всегда
+Теперь то, что меня удивило больше всего. Никакого нового закона первого января не появилось.
+Запрет действует с первого сентября 2025 года. В законе написано: нельзя размещать рекламу там, куда доступ ограничен. Телеграм и Ютуб там даже не названы.
+В марте 2026-го ФАС сказала: они подходят. Все закричали. Через три недели ФАС сказала: ладно, до конца года не штрафуем.
+Четырнадцатого декабря: всё, хватит.
+Это как штраф за парковку под окном. Знак висел больше года. Просто сегодня вышел инспектор.
+
+# Слайд 5. Мем
+Инспектор вышел на работу первого января. Вот это дисциплина.
+
+# Слайд 6. Что посыпалось
+И посыпалось ещё до боя курантов. Тридцатого декабря Яндекс снял свою рекламу с российских каналов в Телеграме и на Ютубе. Ссылки в старых постах отключил.
+По оценке агентства, на эти две площадки приходилось около семидесяти процентов рынка рекламы у блогеров.
+Семьдесят. Представь рынок, где утром закрыли семь прилавков из десяти.
+Теперь смотри, что про это врут. Пять мифов, и за четвёртый могут оштрафовать уже в январе.
+
+# Слайд 7. Миф 1. Канал надо закрыть
+Миф первый: всё, Ютуб и Телеграм закрываем.
+Нет. Запретили рекламу. Вести канал можно. Учить, шутить, ругаться на начальника можно.
+И даже рассказывать о своих услугах. ФАС объясняет так: сведения о себе на своей странице рекламой обычно не считаются. Кофейня выложила меню с ценами, юрист написал о деле и дал ссылку на сайт. Можно.
+Опасно становится, когда ты хвалишь чужое. За деньги, за бартер или за «ну мы же дружим».
+
+# Слайд 8. Миф 2. Поставлю метку
+Миф второй: я всё промаркирую, у меня есть erid.
+Поздравляю. Ты подписал признание.
+Метка говорит, чья это реклама. Она не разрешает ставить рекламу там, где её запретили.
+
+# Слайд 9. Мем
+Здравствуйте, я всё оформил как положено. Вот мой паспорт, вот улики.
+
+# Слайд 10. Миф 3. Мне не заплатили
+Миф третий: мне не платили, мне подарили.
+Отель поселил бесплатно, ты снял ролик. Нельзя: бартер считается оплатой. Бренд прислал крем, ты назвал его шикарным. Такие ролики уже признавали рекламой.
+А вот если сам пошёл в ресторан, сам заплатил и сам сказал «вкусно», это мнение. Можно.
+Только без промокода. Промокод, реферальная ссылка, «успей до пятницы» сразу превращают мнение в рекламу.
+
+# Слайд 11. История с отелем
+И вот тут история, от которой мне не смешно. Осень 2025-го, Краснодар. Блогер, между прочим юрист, сняла ролик про отель. Говорит, сама оплатила, отель понравился, стало его жалко, стоит полупустой.
+Пожаловалась подписчица. Тридцать тысяч рублей.
+Новости написали: первый штраф за рекламу в запрещённой соцсети. Потом юристы присмотрелись к сумме: похоже на штраф за отсутствие маркировки. Она собиралась спорить.
+Запомни отсюда одно. Проверка начинается не с робота. Она начинается с человека, который на тебя обиделся.
+
+# Слайд 12. Мем
+Твой самый внимательный подписчик.
+
+# Слайд 13. Миф 4. Договор от декабря
+Тот самый четвёртый. Договор подписали в декабре, деньги перевели в декабре, ролик выходит десятого января.
+Нельзя. Смотрят на дату выхода. А ещё попросят договор и платёжку, и сам факт декабрьской оплаты ничего не спасает.
+Если у тебя такая интеграция стоит в плане, открой переписку сегодня. Переносите на другую площадку или возвращайте деньги. Это неприятный разговор. Но он дешевле штрафа.
+
+# Слайд 14. Миф 5. Я на Бали
+Миф пятый, мой любимый: я живу на Бали, меня не касается.
+Хорошо тебе. Но если ты с Бали рекламируешь квартиры в Екатеринбурге, касается. Смотрят, на кого реклама, а не где ты загораешь.
+И наоборот. Если компания работает в Казахстане и реклама для людей в Казахстане, российский запрет не про неё. Важно, чтобы это было видно: язык, город, цены в тенге, настройки показа.
+Я сейчас в Казахстане и клиентам каждый раз задаю один вопрос: а покупатель где?
+
+# Слайд 15. Где честно неясно
+А теперь место, где врать не буду. Старые рекламные посты. Удалять или нет?
+Раньше ФАС отвечала: висит и висит, если ты его не трогаешь. Не репостишь, не закрепляешь, не ссылаешься. Но это говорили про другую соцсеть. Про Телеграм и Ютуб отдельного ответа пока нет, и часть юристов советует убирать.
+Точно снимай закреп, живые промокоды и партнёрские ссылки в описаниях под видео. Остальное решай с юристом, если каналу есть что терять. Я маркетолог, не юрист.
+
+# Слайд 16. Что осталось: люди
+Хорошо, страшное закончилось. Что осталось?
+Остались люди. В ноябре Телеграм открывали каждый день тридцать с половиной миллионов россиян. Год назад почти шестьдесят восемь. Упало больше чем вдвое. Но это всё равно тридцать миллионов человек.
+Просто канал теперь не базар, а кухня. На кухне не расклеивают объявления. На кухню зовут и кормят.
+
+# Слайд 17. Мем
+Кухня. Никакой рекламы, одни разговоры.
+
+# Слайд 18. Схема: мост
+И вот тут рабочая схема. Рекламировать чужое в Телеграме нельзя. А рекламировать сам Телеграм-канал на разрешённой площадке можно. С меткой, как положено.
+ВКонтакте, Макс, Яндекс. Человек увидел объявление там, подписался к тебе сюда.
+Дальше ты разговариваешь, а продаёшь на своём сайте. И возвращаешь человека письмом или ботом, если он сам разрешил писать.
+Реклама приводит, канал греет, сайт продаёт. Раньше всё это пытались сделать одним постом с промокодом. Потому и пришлось кричать.
+
+# Слайд 19. Куда уйдут деньги
+Если тебе нужны именно блогеры, они никуда не делись. ВКонтакте, Рутуб, Дзен, Макс. Там реклама разрешена, с маркировкой.
+Просмотр у авторов ВК Видео стоит по разным оценкам от восьмидесяти копеек до четырёх с половиной рублей. Чем меньше блогер, тем дороже просмотр.
+Макс в июне обогнал Телеграм и за месяц собрал восемьдесят шесть миллионов. Ругать его можно сколько угодно, но люди там.
+Только не неси туда весь бюджет в январе. Туда сейчас бегут все. Знаешь, что бывает с ценой, когда бегут все.
+
+# Слайд 20. Чего никто не запретил
+И последнее, о чём в этих роликах почти не говорят. Поиск. И нейросети.
+Когда человек сам спрашивает «кого посоветуешь», это не реклама. Это ответ. В декабре ChatGPT привёл мне пять обращений без рубля рекламы. До договора не дошло ни одного, скажу честно. Но люди пришли сами.
+Сайт, статьи, карточка на картах. Скучно. Зато это нельзя отключить четырнадцатого декабря.
+
+# Слайд 21. Мем
+Подрядчик, который весь бюджет держал в одном канале.
+
+# Слайд 22. Семь действий
+Обещанный список. Бери и делай сегодня.
+Первое: сними закреп и рекламные ссылки в шапке.
+Второе: убери промокоды и партнёрские ссылки из описаний под видео.
+Третье: открой план на январь, найди оплаченное и перенеси.
+Четвёртое: сохрани договоры, даты и скриншоты старых размещений.
+Пятое: реши, что у тебя «своё», и пиши только о нём.
+Шестое: начни собирать контакты. Почта, бот, заявка на сайте. Подписчик в чужой соцсети не твой.
+Седьмое: выбери одну запасную площадку. Одну. Не пять.
+
+# Слайд 23. Если хочешь вместе
+Если у тебя весь поток клиентов держался на блогерах и Телеграме, приходи, разберём. Я маркетолог, перестраиваю такие цепочки: откуда теперь вести людей, что писать в канале и где продавать.
+Ссылка первой строкой под видео. Там же статья с разбором и источниками, проверь меня.
+
+# Слайд 24. Кто тебя сдаст
+А теперь напиши в комментариях, какой миф ты слышал от своего подрядчика. Про маркировку? Про Бали? Про «мы всегда так делали»?
+Самый красивый возьму в следующее видео. И да, если ты сейчас подумал «это же реклама», выдыхай. Это я о себе. Можно.</textarea>
+<script>{
+const $=i=>document.getElementById(i),roll=$('roll'),text=$('text'),KEY='sufler-reklama-1';
+const base=$('base').value;let st={wpm:135,fs:Math.min(innerWidth,innerHeight)<600?40:60,mir:false,src:null,pos:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{st.pos=roll.scrollTop/Math.max(1,roll.scrollHeight);localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let marks=[],lines=[],run=false,pos=0,last=0,timer=0,lock=null;
+const mark=()=>innerHeight*.34;
+function render(){text.textContent='';$('jump').textContent='';marks=[];lines=[];
+ for(const l of (st.src??base).split('\n')){const v=l.trim();if(!v)continue;const h=v[0]==='#',e=document.createElement(h?'h2':'p');e.textContent=v.replace(/^#+\s*/,'');text.append(e);
+  if(h){const o=document.createElement('option');o.value=marks.length;o.textContent=e.textContent;$('jump').append(o);marks.push(e)}else lines.push([e,v.split(/\s+/).length])}
+ $('jump').style.visibility=marks.length?'visible':'hidden';look()}
+function look(){document.documentElement.style.setProperty('--fs',st.fs+'px');$('wpm').textContent=st.wpm+' сл/мин';$('size').textContent='Шрифт '+st.fs;$('mirror').setAttribute('aria-pressed',st.mir);$('stage').classList.toggle('mir',st.mir);info()}
+// скорость считается по строке, которая сейчас у стрелок: высота абзаца / время на его слова
+function speed(){const y=roll.scrollTop+mark();for(const [e,n] of lines)if(e.offsetTop+e.offsetHeight>y)return e.offsetTop>y+2?st.fs*1.6:e.offsetHeight/(n/st.wpm*60);return 0}
+function info(){const y=roll.scrollTop+mark();let w=0,k=0;for(const [e,n] of lines){const p=(e.offsetTop+e.offsetHeight-y)/e.offsetHeight;w+=n*Math.max(0,Math.min(1,p))}
+ marks.forEach((m,i)=>{if(m.offsetTop<=y+4)k=i});if(document.activeElement!==$('jump'))$('jump').value=k;
+ const s=Math.round(w/st.wpm*60+marks.filter(m=>m.offsetTop>y).length*1.2);$('left').textContent='Осталось '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+let tick=0;
+function step(t){if(!run)return;const d=Math.min(.1,(t-last)/1000);last=t;if(Math.abs(roll.scrollTop-pos)>3)pos=roll.scrollTop;
+ const v=speed();if(!v){stop();return}pos+=v*d;roll.scrollTop=pos;if(++tick%15===0)info();requestAnimationFrame(step)}
+function stop(){run=false;$('app').classList.remove('go');clearInterval(timer);timer=0;$('count').style.display='none';$('play').textContent='Старт';info();save();lock?.release?.().catch(()=>{});lock=null}
+function start(){let n=3;$('app').classList.add('go');$('play').textContent='Пауза';$('count').style.display='grid';$('count').textContent=n;
+ navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!run&&!timer)l.release()}).catch(()=>{});
+ timer=setInterval(()=>{if(--n)return $('count').textContent=n;clearInterval(timer);timer=0;$('count').style.display='none';run=true;pos=roll.scrollTop;last=performance.now();requestAnimationFrame(step)},800)}
+const toggle=()=>run||timer?stop():start();
+const go=i=>{if(!marks[i])return;roll.scrollTop=pos=marks[i].offsetTop-mark();info();save()};
+const wpm=d=>{st.wpm=Math.max(60,Math.min(240,st.wpm+d));look();save()};
+const size=d=>{const r=roll.scrollTop/roll.scrollHeight;st.fs=Math.max(24,Math.min(120,st.fs+d));look();roll.scrollTop=pos=r*roll.scrollHeight;info();save()};
+$('play').onclick=toggle;roll.onclick=toggle;$('slower').onclick=()=>wpm(-5);$('faster').onclick=()=>wpm(5);
+$('smaller').onclick=()=>size(-4);$('bigger').onclick=()=>size(4);
+$('mirror').onclick=()=>{st.mir=!st.mir;look();save()};$('top').onclick=()=>{stop();roll.scrollTop=pos=0;info();save()};
+$('jump').onchange=e=>{go(+e.target.value);e.target.blur()};
+$('full').onclick=()=>{const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();r?.catch?.(()=>{})};
+$('open').onclick=()=>{stop();$('src').value=st.src??base;$('edit').classList.add('on');$('src').focus()};
+const close=()=>{$('edit').classList.remove('on');$('play').focus()};
+$('cancel').onclick=close;$('orig').onclick=()=>{$('src').value=base};
+$('save').onclick=()=>{const v=$('src').value;st.src=!v.trim()||v===base?null:v;render();roll.scrollTop=pos=0;info();save();close()};
+roll.addEventListener('scroll',()=>{if(!run)info()},{passive:true});
+addEventListener('keydown',e=>{if($('edit').classList.contains('on')){if(e.key==='Escape')close();return}if(e.target.tagName==='SELECT')return;
+ const k={' ':toggle,ArrowUp:()=>wpm(5),ArrowDown:()=>wpm(-5),ArrowRight:()=>go(+$('jump').value+1),ArrowLeft:()=>go(+$('jump').value-1),Home:()=>$('top').click()}[e.key];
+ if(k){e.preventDefault();k()}});
+addEventListener('resize',()=>info());addEventListener('pagehide',save);
+render();const back=()=>{if(!run){roll.scrollTop=pos=(st.pos||0)*roll.scrollHeight;info()}};back();document.fonts?.ready.then(back);
+}</script></body></html>
